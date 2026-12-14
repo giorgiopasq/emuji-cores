@@ -7,7 +7,11 @@ import hashlib, json, os, sys
 manifest, core_id, out = sys.argv[1], sys.argv[2], sys.argv[3]
 core = json.load(open(manifest))["cores"][core_id]
 repo = os.environ.get("GITHUB_REPOSITORY", "giorgiopasq/emuji-cores")
-tag = f"{core_id}-{core['version']}"
+# Every build gets its own, never-modified release: builds are not
+# bit-for-bit reproducible, so re-uploading files under an existing tag
+# would break the checksums an older index.json points to.
+build = os.environ.get("GITHUB_RUN_NUMBER", "local")
+tag = f"{core_id}-{core['version']}-b{build}"
 base = f"https://github.com/{repo}/releases/download/{tag}/"
 
 def entry(name):

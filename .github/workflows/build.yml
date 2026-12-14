@@ -4,8 +4,10 @@
 # - Push to main changing cores.json: rebuilds the cores whose pinned commit
 #   differs from what index.json says is published.
 # - Manual run: rebuild the cores you name ("all" for every one).
-# Each core becomes a release "<id>-<version>" with the core, its complete
-# source and any support files; index.json (read by Emuji) is updated last.
+# Each build becomes a new release "<id>-<version>-b<run>" with the core, its
+# complete source and any support files. Releases are never modified: a
+# rebuild is a new release, so the checksums in index.json always match.
+# index.json (read by Emuji) is updated last, on top of the latest main.
 name: build
 
 on:
@@ -33,6 +35,12 @@ jobs:
       cores: ${{ steps.plan.outputs.cores }}
     steps:
       - uses: actions/checkout@v4
+      - name: Latest index.json
+        # Compare with what is published now, not with the commit that
+        # triggered this run (an earlier run may have updated it since).
+        run: |
+          git fetch -q origin main
+          git show origin/main:index.json > index.json 2>/dev/null || rm -f index.json
       - id: plan
         env:
           REQUESTED: ${{ github.event.inputs.cores }}
@@ -83,9 +91,12 @@ jobs:
           tag=$(python3 -c 'import json,sys; print(next(iter(json.load(open(sys.argv[1])).values()))["tag"])' "$out/${{ matrix.core }}.json")
           name=$(python3 -c 'import json,sys; v=next(iter(json.load(open(sys.argv[1])).values())); print(v["name"] + " " + v["version"])' "$out/${{ matrix.core }}.json")
           notes="Built by CI from ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. The -src archive is the complete source of this build."
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$name" --notes "$notes"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "release $tag already exists: releases are never modified" >&2
+            exit 1
+          fi
           files=$(find "$out" -maxdepth 1 -type f ! -name '*.json')
-          gh release upload "$tag" $files --clobber
+          gh release create "$tag" --title "$name (build ${{ github.run_number }})" --notes "$notes" $files
       - uses: actions/upload-artifact@v4
         with:
           name: fragment-${{ matrix.core }}
@@ -105,11 +116,17 @@ jobs:
       - name: Update index.json
         run: |
           ls fragments/*.json >/dev/null 2>&1 || { echo "nothing built"; exit 0; }
-          python3 scripts/update-index.py index.json fragments/*.json
           git config user.name "emuji-cores bot"
           git config user.email "noreply@github.com"
-          git add index.json
-          git diff --cached --quiet && exit 0
-          git commit -m "index: $(ls fragments | sed 's/.json//' | tr '\n' ' ')"
-          git pull --rebase -q
-          git push
+          # Merge into the latest main; retry if main moves while we push.
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 scripts/update-index.py index.json fragments/*.json
+            git add index.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "index: $(ls fragments | sed 's/.json//' | tr '\n' ' ')"
+            git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
