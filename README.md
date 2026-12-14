@@ -36,8 +36,12 @@ version is raised, and checked by its SHA-256 when Emuji downloads it.
   only needs libraries any desktop Ubuntu 24.04 has, zips it and writes its
   index entry. Run it locally to reproduce a build.
 - `.github/workflows/build.yml`: on a change to `cores.json`, builds the
-  cores whose commit changed, publishes each as a release
-  `<id>-<version>`, then updates `index.json`.
+  cores whose commit changed (compared with the published `index.json`),
+  publishes each build as a new release `<id>-<version>-b<run>`, then
+  updates `index.json`. Releases are never modified: builds are not
+  bit-for-bit reproducible, so a rebuild is always a new release and the
+  checksums in `index.json` always match the files. Manual run ("Run
+  workflow") rebuilds the cores you name, or `all`.
 - `index.json`: what Emuji reads — URL, SHA-256 and size of every core,
   its source and support files.
 
