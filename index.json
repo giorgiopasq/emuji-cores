@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "cores": {
+    "melondsds": {
+      "name": "melonDS DS",
+      "version": "1.4.0",
+      "systems": [
+        "nds"
+      ],
+      "license": "GPL-3.0-or-later",
+      "library": "melondsds_libretro.so",
+      "tag": "melondsds-1.4.0-b4",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/melondsds-1.4.0-b4/melondsds_libretro.so.zip",
+        "sha256": "513abf0a010cee3c4f42f05a9eb6ec6637021f814d87fd7480b4ee415164a1b7",
+        "size": 1978866
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/melondsds-1.4.0-b4/melondsds-1.4.0-src.tar.xz",
+        "sha256": "fcc8252ef4bf2741538bc5e996996b60e2464ef57e6e41a15b78de0228c4df5f",
+        "size": 473256
+      },
+      "upstream": {
+        "url": "https://github.com/JesseTG/melonds-ds",
+        "commit": "f394adbacb5722ee97c1b37c8064da9a25818310"
+      }
+    },
+    "mesen": {
+      "name": "Mesen",
+      "version": "0.9.9-db07fcf",
+      "systems": [
+        "nes"
+      ],
+      "license": "GPL-3.0-or-later",
+      "library": "mesen_libretro.so",
+      "tag": "mesen-0.9.9-db07fcf-b4",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mesen-0.9.9-db07fcf-b4/mesen_libretro.so.zip",
+        "sha256": "319afb53cf11e5181f3721f39c6a91c85672c8e4c14e90795c54c8665d938527",
+        "size": 1027688
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mesen-0.9.9-db07fcf-b4/mesen-0.9.9-db07fcf-src.tar.xz",
+        "sha256": "aac929d2df5f824244c26ec762cc21b6a6dfac3998f392539413cdd7bbb58770",
+        "size": 653268
+      },
+      "upstream": {
+        "url": "https://github.com/libretro/Mesen",
+        "commit": "db07fcfce64cb09e95b4c61bff39d94c457eeddb"
+      }
+    },
+    "mgba": {
+      "name": "mGBA",
+      "version": "0.10.5",
+      "systems": [
+        "gb",
+        "gbc",
+        "gba"
+      ],
+      "license": "MPL-2.0",
+      "library": "mgba_libretro.so",
+      "tag": "mgba-0.10.5-b4",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mgba-0.10.5-b4/mgba_libretro.so.zip",
+        "sha256": "7da2c75c22304bdce94e92f7028a54ca021d9068787a7cff194f11017b88981f",
+        "size": 510035
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mgba-0.10.5-b4/mgba-0.10.5-src.tar.xz",
+        "sha256": "c12f99d663ae3462efa517921c072159a0bb8e49b1188a6c8099808bab02e6fe",
+        "size": 11389716
+      },
+      "upstream": {
+        "url": "https://github.com/mgba-emu/mgba",
+        "commit": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2"
+      }
+    },
+    "pcsx2": {
+      "name": "LRPS2",
+      "version": "b87aa77",
+      "systems": [
+        "ps2"
+      ],
+      "license": "GPL-3.0-or-later",
+      "library": "pcsx2_libretro.so",
+      "tag": "pcsx2-b87aa77-b4",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/pcsx2-b87aa77-b4/pcsx2_libretro.so.zip",
+        "sha256": "bf6fe59b7f63e5fb339573fd11718b7b822a92224d2a0f8bb3cbe46c8740b72a",
+        "size": 4457769
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/pcsx2-b87aa77-b4/pcsx2-b87aa77-src.tar.xz",
+        "sha256": "7c07a12311780e14dfd37d2db6c3e18ee69f3ab367ce63aed54a52346ed7e1dc",
+        "size": 8166456
+      },
+      "upstream": {
+        "url": "https://github.com/libretro/ps2",
+        "commit": "b87aa7746e940e77e55f70d0180e84d452ad2946"
+      }
+    },
+    "ppsspp": {
+      "name": "PPSSPP",
+      "version": "2.0",
+      "systems": [
+        "psp"
+      ],
+      "license": "GPL-2.0-or-later",
+      "library": "ppsspp_libretro.so",
+      "tag": "ppsspp-2.0-b4",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/ppsspp-2.0-b4/ppsspp_libretro.so.zip",
+        "sha256": "fffaecf242b375f3f8ada5c58f56a2ef2d5ce056b21f81754b1d4dd05bc5d7e3",
+        "size": 9436772
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/ppsspp-2.0-b4/ppsspp-2.0-src.tar.xz",
+        "sha256": "dff2f321d971fac3f924b17898744125cf48b7772a4ba8da794c6a128f673f32",
+        "size": 161305576
+      },
+      "upstream": {
+        "url": "https://github.com/hrydgard/ppsspp",
+        "commit": "30ac244e064748164c2ea4a135a597761aa1ab63"
+      },
+      "assets": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/ppsspp-2.0-b4/PPSSPP.zip",
+        "sha256": "3bd533a906b0db341f16f1560480479cc4cb31e62b7e27b039e69a423df5d767",
+        "size": 10963534,
+        "check": "PPSSPP/compat.ini"
+      }
+    },
+    "snes9x": {
+      "name": "Snes9x",
+      "version": "1.63",
+      "systems": [
+        "snes"
+      ],
+      "license": "Snes9x (non-commercial)",
+      "library": "snes9x_libretro.so",
+      "tag": "snes9x-1.63-b4",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/snes9x-1.63-b4/snes9x_libretro.so.zip",
+        "sha256": "678718d5fe9c1748587ffbb17578f1e8b26953d37f943d71957d9cc50d3017ef",
+        "size": 810937
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/snes9x-1.63-b4/snes9x-1.63-src.tar.xz",
+        "sha256": "a1927094b2383ac0198e6d6b4846c2acb6ff7e17f1f0ace0dd305be8eba93b80",
+        "size": 3805976
+      },
+      "upstream": {
+        "url": "https://github.com/snes9xgit/snes9x",
+        "commit": "921f9f7b83660eb44ad263022a57a4a029057c37"
+      }
+    },
+    "swanstation": {
+      "name": "SwanStation",
+      "version": "c79458a",
+      "systems": [
+        "psx"
+      ],
+      "license": "GPL-3.0-or-later",
+      "library": "swanstation_libretro.so",
+      "tag": "swanstation-c79458a-b4",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-b4/swanstation_libretro.so.zip",
+        "sha256": "307ab36dc948b0611d83fba52f3d8beda5fce12bb7a84e72e156a9764c75ac67",
+        "size": 1577359
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-b4/swanstation-c79458a-src.tar.xz",
+        "sha256": "8411890b2ad965153b695631dd2a6294b04622ce484e8c0999f195ea7ea2ff9d",
+        "size": 2827572
+      },
+      "upstream": {
+        "url": "https://github.com/libretro/swanstation",
+        "commit": "c79458aa0b1ec2b19705e4d1f2a9971db9b2590e"
+      }
+    }
+  },
+  "updated": "2026-12-14T02:28:36Z"
+}
