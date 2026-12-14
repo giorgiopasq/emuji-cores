@@ -6,7 +6,7 @@
 # itself (Qt) already requires; anything else must be linked statically or
 # turned off in the core's build.sh.
 set -euo pipefail
-allowed='^(linux-vdso|ld-linux-x86-64|libc|libm|libdl|librt|libpthread|libstdc\+\+|libgcc_s|libz|libpng16|libGL|libGLX|libOpenGL|libEGL|libGLdispatch|libvulkan|libX11|libxcb|libXau|libXdmcp|libbsd|libmd)\.so'
+allowed='^(linux-vdso|ld-linux-x86-64|libc|libm|libmvec|libdl|librt|libpthread|libstdc\+\+|libgcc_s|libz|libpng16|libGL|libGLX|libOpenGL|libEGL|libGLdispatch|libvulkan|libX11|libxcb|libXau|libXdmcp|libbsd|libmd)\.so'
 bad=$(ldd "$1" | awk '{print $1}' | sed 's|.*/||' | grep -Ev "$allowed" || true)
 if [ -n "$bad" ]; then
   echo "$1 needs libraries a desktop may not have:" >&2
