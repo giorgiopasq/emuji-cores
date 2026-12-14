@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Builds the emulators listed in cores.json and publishes them for Emuji.
+#
+# - Push to main changing cores.json: rebuilds the cores whose pinned commit
+#   differs from what index.json says is published.
+# - Manual run: rebuild the cores you name ("all" for every one).
+# Each core becomes a release "<id>-<version>" with the core, its complete
+# source and any support files; index.json (read by Emuji) is updated last.
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths: [cores.json, cores/**, scripts/**, .github/workflows/build.yml]
+  workflow_dispatch:
+    inputs:
+      cores:
+        description: 'Cores to rebuild, space separated ("all" for every one)'
+        required: true
+        default: all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      cores: ${{ steps.plan.outputs.cores }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          REQUESTED: ${{ github.event.inputs.cores }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          cores = json.load(open("cores.json"))["cores"]
+          try:
+              published = json.load(open("index.json"))["cores"]
+          except FileNotFoundError:
+              published = {}
+          requested = os.environ.get("REQUESTED", "").split()
+          if requested == ["all"]:
+              todo = list(cores)
+          elif requested:
+              todo = [c for c in requested if c in cores]
+          else:
+              todo = [c for c, v in cores.items()
+                      if published.get(c, {}).get("upstream", {}).get("commit") != v["commit"]]
+          print("cores=" + json.dumps(todo))
+          EOF
+          cat "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.cores != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        core: ${{ fromJSON(needs.plan.outputs.cores) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential cmake ninja-build pkg-config git python3 \
+            zip unzip xz-utils nasm yasm zlib1g-dev libpng-dev libgl-dev libegl-dev libgles-dev \
+            libvulkan-dev libx11-dev
+      - name: Build ${{ matrix.core }}
+        run: ./scripts/build-core.sh "${{ matrix.core }}" "$RUNNER_TEMP/work"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out="$RUNNER_TEMP/work/${{ matrix.core }}/out"
+          tag=$(python3 -c 'import json,sys; print(next(iter(json.load(open(sys.argv[1])).values()))["tag"])' "$out/${{ matrix.core }}.json")
+          name=$(python3 -c 'import json,sys; v=next(iter(json.load(open(sys.argv[1])).values())); print(v["name"] + " " + v["version"])' "$out/${{ matrix.core }}.json")
+          notes="Built by CI from ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. The -src archive is the complete source of this build."
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$name" --notes "$notes"
+          files=$(find "$out" -maxdepth 1 -type f ! -name '*.json')
+          gh release upload "$tag" $files --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fragment-${{ matrix.core }}
+          path: ${{ runner.temp }}/work/${{ matrix.core }}/out/${{ matrix.core }}.json
+
+  index:
+    needs: build
+    if: always() && needs.build.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fragment-*
+          path: fragments
+          merge-multiple: true
+      - name: Update index.json
+        run: |
+          ls fragments/*.json >/dev/null 2>&1 || { echo "nothing built"; exit 0; }
+          python3 scripts/update-index.py index.json fragments/*.json
+          git config user.name "emuji-cores bot"
+          git config user.email "noreply@github.com"
+          git add index.json
+          git diff --cached --quiet && exit 0
+          git commit -m "index: $(ls fragments | sed 's/.json//' | tr '\n' ' ')"
+          git pull --rebase -q
+          git push

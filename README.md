@@ -1,0 +1,50 @@
+# emuji-cores
+
+The emulators [Emuji](https://github.com/giorgiopasq/emuji) downloads.
+
+Emuji doesn't take emulators from nightly builds: every one comes from here,
+built by CI from an exact, pinned source commit, tested in Emuji before its
+version is raised, and checked by its SHA-256 when Emuji downloads it.
+
+| Emulator | Systems | Source | License |
+|---|---|---|---|
+| mGBA 0.10.5 | Game Boy, Game Boy Color, Game Boy Advance | [mgba-emu/mgba](https://github.com/mgba-emu/mgba) | MPL-2.0 |
+| Mesen 0.9.9 | NES | [libretro/Mesen](https://github.com/libretro/Mesen) | GPL-3.0+ |
+| Snes9x 1.63 | SNES | [snes9xgit/snes9x](https://github.com/snes9xgit/snes9x) | Snes9x licence (non-commercial) |
+| melonDS DS 1.4.0 | Nintendo DS | [JesseTG/melonds-ds](https://github.com/JesseTG/melonds-ds) | GPL-3.0+ |
+| SwanStation | PlayStation | [libretro/swanstation](https://github.com/libretro/swanstation) | GPL-3.0+ |
+| PPSSPP 2.0 | PlayStation Portable | [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) | GPL-2.0+ |
+| LRPS2 | PlayStation 2 | [libretro/ps2](https://github.com/libretro/ps2) | GPL-3.0+ |
+
+## What is here, what never is
+
+- **Here:** emulator builds, their **complete source** (the `-src.tar.xz` next
+  to every build, as the GPL requires), and free support files the
+  emulators need (PPSSPP's fonts and compatibility table).
+- **Never here:** BIOS files, console firmware, encryption keys, games.
+  Firmware that the console maker distributes for free (PS3, PS Vita) is
+  downloaded by Emuji from the maker's own site; BIOS files are dumped by
+  the user from their own console.
+
+## How it works
+
+- `cores.json`: what to build — source repository, pinned commit, version,
+  licence, the library produced, optional support files.
+- `cores/<id>/build.sh`: how to build it, run inside its source tree.
+- `scripts/build-core.sh <id>`: fetches the source (and only the
+  submodules the build uses), archives it, builds, checks that the library
+  only needs libraries any desktop Ubuntu 24.04 has, zips it and writes its
+  index entry. Run it locally to reproduce a build.
+- `.github/workflows/build.yml`: on a change to `cores.json`, builds the
+  cores whose commit changed, publishes each as a release
+  `<id>-<version>`, then updates `index.json`.
+- `index.json`: what Emuji reads — URL, SHA-256 and size of every core,
+  its source and support files.
+
+Builds run on Ubuntu 24.04 (the base of TUXEDO OS and KDE neon), x86_64.
+
+## Licence
+
+The build scripts are GPL-3.0-or-later. Each emulator keeps its own licence
+(table above). Snes9x is free for non-commercial use only: it must be
+replaced (bsnes, GPL-3.0) before any commercial use.

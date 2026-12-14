@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# build-core.sh <id> [workdir]
+# Fetches the exact source listed in cores.json, archives it (the GPL asks us
+# to publish the source of every binary we distribute), builds the core with
+# cores/<id>/build.sh, checks its library dependencies and writes:
+#   <workdir>/<id>/out/<library>.zip          the core
+#   <workdir>/<id>/out/<id>-<version>-src.tar.xz  its complete source
+#   <workdir>/<id>/out/<extra assets>         e.g. PPSSPP.zip
+#   <workdir>/<id>/out/<id>.json              index fragment (sha256, sizes)
+set -euo pipefail
+
+id="$1"
+root="$(cd "$(dirname "$0")/.." && pwd)"
+work="$(mkdir -p "${2:-$root/work}" && cd "${2:-$root/work}" && pwd)"
+jobs="${JOBS:-$(nproc)}"
+
+field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["cores"].get(sys.argv[2], {}).get(sys.argv[3], ""))' "$root/cores.json" "$id" "$1"; }
+source_url="$(field source)"
+commit="$(field commit)"
+version="$(field version)"
+library="$(field library)"
+[ -n "$commit" ] || { echo "unknown core: $id" >&2; exit 1; }
+
+dir="$work/$id"
+src="$dir/src"
+out="$dir/out"
+rm -rf "$dir"
+mkdir -p "$src" "$out"
+
+echo "::group::source $source_url @ $commit"
+git -C "$src" init -q
+git -C "$src" remote add origin "$source_url"
+git -C "$src" fetch -q --depth 1 origin "$commit"
+git -C "$src" -c advice.detachedHead=false checkout -q FETCH_HEAD
+# Submodules at the commits the source pins ("submodules" in cores.json:
+# "all" by default, "none", or a list of paths the libretro build uses), so
+# the source archive holds exactly what the binary is built from. Shallow
+# first; a pinned commit that isn't a branch tip needs that submodule's history.
+submodules="$(field submodules)"
+case "$submodules" in
+  none) ;;
+  ""|all) git -C "$src" submodule update --init --recursive --depth 1 \
+            || git -C "$src" submodule update --init --recursive ;;
+  *) paths=$(python3 -c 'import sys,ast; print(" ".join(ast.literal_eval(sys.argv[1])))' "$submodules")
+     git -C "$src" submodule update --init --recursive --depth 1 -- $paths \
+       || git -C "$src" submodule update --init --recursive -- $paths ;;
+esac
+echo "::endgroup::"
+
+echo "::group::source archive"
+tarball="$id-$version-src.tar.xz"
+tar --exclude-vcs -C "$dir" -cf - src | xz -T0 -6 > "$out/$tarball"
+echo "::endgroup::"
+
+echo "::group::build"
+( cd "$src" && OUT="$out" JOBS="$jobs" bash "$root/cores/$id/build.sh" )
+echo "::endgroup::"
+
+[ -f "$out/$library" ] || { echo "build did not produce $library" >&2; exit 1; }
+strip --strip-unneeded "$out/$library"
+"$root/scripts/check-deps.sh" "$out/$library"
+( cd "$out" && rm -f "$library.zip" && zip -q -9 "$library.zip" "$library" && rm "$library" )
+
+python3 "$root/scripts/fragment.py" "$root/cores.json" "$id" "$out" > "$out/$id.json"
+cat "$out/$id.json"

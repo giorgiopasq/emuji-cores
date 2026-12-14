@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "comment": "Emulators Emuji downloads. Each one is built by CI from the exact source below; raise a version only after testing it in Emuji.",
+  "cores": {
+    "mgba": {
+      "name": "mGBA",
+      "systems": [
+        "gb",
+        "gbc",
+        "gba"
+      ],
+      "license": "MPL-2.0",
+      "source": "https://github.com/mgba-emu/mgba",
+      "version": "0.10.5",
+      "commit": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2",
+      "library": "mgba_libretro.so"
+    },
+    "mesen": {
+      "name": "Mesen",
+      "systems": [
+        "nes"
+      ],
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/libretro/Mesen",
+      "version": "0.9.9-db07fcf",
+      "commit": "db07fcfce64cb09e95b4c61bff39d94c457eeddb",
+      "library": "mesen_libretro.so"
+    },
+    "snes9x": {
+      "name": "Snes9x",
+      "systems": [
+        "snes"
+      ],
+      "license": "Snes9x (non-commercial)",
+      "license_note": "Free for non-commercial use only. Replace with bsnes (GPL-3.0) before any commercial use of Emuji or this repository.",
+      "source": "https://github.com/snes9xgit/snes9x",
+      "version": "1.63",
+      "commit": "921f9f7b83660eb44ad263022a57a4a029057c37",
+      "library": "snes9x_libretro.so",
+      "submodules": "none"
+    },
+    "melondsds": {
+      "name": "melonDS DS",
+      "systems": [
+        "nds"
+      ],
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/JesseTG/melonds-ds",
+      "version": "1.4.0",
+      "commit": "f394adbacb5722ee97c1b37c8064da9a25818310",
+      "library": "melondsds_libretro.so"
+    },
+    "swanstation": {
+      "name": "SwanStation",
+      "systems": [
+        "psx"
+      ],
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/libretro/swanstation",
+      "version": "c79458a",
+      "commit": "c79458aa0b1ec2b19705e4d1f2a9971db9b2590e",
+      "library": "swanstation_libretro.so"
+    },
+    "ppsspp": {
+      "name": "PPSSPP",
+      "systems": [
+        "psp"
+      ],
+      "license": "GPL-2.0-or-later",
+      "source": "https://github.com/hrydgard/ppsspp",
+      "version": "2.0",
+      "commit": "d16c207e6ad78755f9ccc5bf629089087fecc96d",
+      "library": "ppsspp_libretro.so",
+      "assets": {
+        "file": "PPSSPP.zip",
+        "check": "PPSSPP/compat.ini"
+      }
+    },
+    "pcsx2": {
+      "name": "LRPS2",
+      "systems": [
+        "ps2"
+      ],
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/libretro/ps2",
+      "version": "b87aa77",
+      "commit": "b87aa7746e940e77e55f70d0180e84d452ad2946",
+      "library": "pcsx2_libretro.so"
+    }
+  }
+}
