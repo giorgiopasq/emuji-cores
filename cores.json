@@ -86,6 +86,66 @@
       "version": "b87aa77",
       "commit": "b87aa7746e940e77e55f70d0180e84d452ad2946",
       "library": "pcsx2_libretro.so"
+    },
+    "mupen64plus_next": {
+      "name": "Mupen64Plus-Next",
+      "systems": [
+        "n64"
+      ],
+      "license": "GPL-2.0-or-later",
+      "source": "https://github.com/libretro/mupen64plus-libretro-nx",
+      "version": "8623e49",
+      "commit": "8623e490a8773fcb6c10f424cebbdb0ac44e88ea",
+      "library": "mupen64plus_next_libretro.so"
+    },
+    "dolphin": {
+      "name": "Dolphin",
+      "systems": [
+        "gc",
+        "wii"
+      ],
+      "license": "GPL-2.0-or-later",
+      "source": "https://github.com/libretro/dolphin",
+      "version": "255dd77",
+      "commit": "255dd775a7b32dd3f92fb6f82a82d2bcf93f8bc0",
+      "library": "dolphin_libretro.so",
+      "submodules": [
+        "Externals/mGBA/mgba",
+        "Externals/libusb/libusb",
+        "Externals/spirv_cross/SPIRV-Cross",
+        "Externals/SDL/SDL",
+        "Externals/zlib-ng/zlib-ng",
+        "Externals/libspng/libspng",
+        "Externals/VulkanMemoryAllocator",
+        "Externals/cubeb/cubeb",
+        "Externals/implot/implot",
+        "Externals/gtest",
+        "Externals/rcheevos/rcheevos",
+        "Externals/curl/curl",
+        "Externals/fmt/fmt",
+        "Externals/lz4/lz4",
+        "Externals/xxhash/xxHash",
+        "Externals/enet/enet",
+        "Externals/hidapi/hidapi-src",
+        "Externals/tinygltf/tinygltf",
+        "Externals/minizip-ng/minizip-ng",
+        "Externals/Vulkan-Headers",
+        "Externals/watcher/watcher",
+        "Externals/SFML/SFML",
+        "Externals/zstd/zstd",
+        "Externals/miniupnpc/miniupnp",
+        "Externals/glslang/glslang",
+        "Externals/pugixml/pugixml",
+        "Externals/cpp-ipc/cpp-ipc",
+        "Externals/cpp-optparse/cpp-optparse",
+        "Externals/bzip2/bzip2",
+        "Externals/imgui/imgui",
+        "Externals/wil"
+      ],
+      "assets": {
+        "file": "Dolphin.zip",
+        "check": "dolphin-emu/Sys/totaldb.dsy"
+      }
     }
   }
 }

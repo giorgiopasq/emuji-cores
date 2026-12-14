@@ -15,12 +15,14 @@ version is raised, and checked by its SHA-256 when Emuji downloads it.
 | SwanStation | PlayStation | [libretro/swanstation](https://github.com/libretro/swanstation) | GPL-3.0+ |
 | PPSSPP 2.0 | PlayStation Portable | [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) | GPL-2.0+ |
 | LRPS2 | PlayStation 2 | [libretro/ps2](https://github.com/libretro/ps2) | GPL-3.0+ |
+| Mupen64Plus-Next | Nintendo 64 (GLideN64 only) | [libretro/mupen64plus-libretro-nx](https://github.com/libretro/mupen64plus-libretro-nx) | GPL-2.0+ |
+| Dolphin | GameCube, Wii | [libretro/dolphin](https://github.com/libretro/dolphin) | GPL-2.0+ |
 
 ## What is here, what never is
 
 - **Here:** emulator builds, their **complete source** (the `-src.tar.xz` next
   to every build, as the GPL requires), and free support files the
-  emulators need (PPSSPP's fonts and compatibility table).
+  emulators need (PPSSPP's fonts and compatibility table, Dolphin's Sys folder).
 - **Also here:** `covers/fixes.json`, the box art that
   [libretro-thumbnails](https://github.com/libretro-thumbnails) has wrong and
   which edition's box Emuji uses instead. Names only: no images. Emuji
