@@ -1,6 +1,37 @@
 {
   "schema": 1,
   "cores": {
+    "dolphin": {
+      "name": "Dolphin",
+      "version": "255dd77",
+      "systems": [
+        "gc",
+        "wii"
+      ],
+      "license": "GPL-2.0-or-later",
+      "library": "dolphin_libretro.so",
+      "tag": "dolphin-255dd77-b5",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/dolphin-255dd77-b5/dolphin_libretro.so.zip",
+        "sha256": "ceffe1e1615caf78915d284982c82d7581802a2632da2424f1ccbef76cb1d3fc",
+        "size": 7974001
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/dolphin-255dd77-b5/dolphin-255dd77-src.tar.xz",
+        "sha256": "870ffd81f6bb8786a3dba50178536ba01fe1539a9bbbfad41e3fa28f6efd7a1a",
+        "size": 64436300
+      },
+      "upstream": {
+        "url": "https://github.com/libretro/dolphin",
+        "commit": "255dd775a7b32dd3f92fb6f82a82d2bcf93f8bc0"
+      },
+      "assets": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/dolphin-255dd77-b5/Dolphin.zip",
+        "sha256": "ea0d1487a34d4225045630364dee7992540fa23207b74d561a20e55e6e39a2c3",
+        "size": 3284600,
+        "check": "dolphin-emu/Sys/totaldb.dsy"
+      }
+    },
     "melondsds": {
       "name": "melonDS DS",
       "version": "1.4.0",
@@ -178,5 +209,5 @@
       }
     }
   },
-  "updated": "2026-12-14T02:28:36Z"
+  "updated": "2026-12-14T15:52:08Z"
 }
