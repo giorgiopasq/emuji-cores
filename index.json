@@ -106,6 +106,30 @@
         "commit": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2"
       }
     },
+    "mupen64plus_next": {
+      "name": "Mupen64Plus-Next",
+      "version": "8623e49",
+      "systems": [
+        "n64"
+      ],
+      "license": "GPL-2.0-or-later",
+      "library": "mupen64plus_next_libretro.so",
+      "tag": "mupen64plus_next-8623e49-b6",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mupen64plus_next-8623e49-b6/mupen64plus_next_libretro.so.zip",
+        "sha256": "4e47f2a5423c79c8b56b773f6becdf12fa1036843a585f8967387b04b59b8413",
+        "size": 1622125
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mupen64plus_next-8623e49-b6/mupen64plus_next-8623e49-src.tar.xz",
+        "sha256": "1056de3ad16b6e50916a93d8166fa4c8a74feb6426d73d343360286f433fcae7",
+        "size": 9036212
+      },
+      "upstream": {
+        "url": "https://github.com/libretro/mupen64plus-libretro-nx",
+        "commit": "8623e490a8773fcb6c10f424cebbdb0ac44e88ea"
+      }
+    },
     "pcsx2": {
       "name": "LRPS2",
       "version": "b87aa77",
@@ -209,5 +233,5 @@
       }
     }
   },
-  "updated": "2026-12-14T15:52:08Z"
+  "updated": "2026-12-14T15:54:37Z"
 }
