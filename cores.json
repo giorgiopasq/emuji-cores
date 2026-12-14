@@ -96,7 +96,8 @@
       "source": "https://github.com/libretro/mupen64plus-libretro-nx",
       "version": "8623e49",
       "commit": "8623e490a8773fcb6c10f424cebbdb0ac44e88ea",
-      "library": "mupen64plus_next_libretro.so"
+      "library": "mupen64plus_next_libretro.so",
+      "submodules": "none"
     },
     "dolphin": {
       "name": "Dolphin",
