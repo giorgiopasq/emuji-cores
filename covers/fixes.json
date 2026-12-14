@@ -1,0 +1,10 @@
+{
+    "_comment": "Boxes that libretro-thumbnails has wrong. Emuji downloads this file (at most once a day) and uses another edition's box instead. Per system id: database name without disc number -> {use: edition whose box to use, why: what is wrong and when it was checked}. Remove an entry once it is fixed upstream. Names only: no images are kept here.",
+    "psx": {
+        "Final Fantasy IX (Italy)": {
+            "use": "Final Fantasy IX (Europe)",
+            "why": "All four Italy boxes are the US art (checked 2026-12-14)"
+        }
+    },
+    "version": 1
+}

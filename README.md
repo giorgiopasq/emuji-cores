@@ -21,7 +21,12 @@ version is raised, and checked by its SHA-256 when Emuji downloads it.
 - **Here:** emulator builds, their **complete source** (the `-src.tar.xz` next
   to every build, as the GPL requires), and free support files the
   emulators need (PPSSPP's fonts and compatibility table).
-- **Never here:** BIOS files, console firmware, encryption keys, games.
+- **Also here:** `covers/fixes.json`, the box art that
+  [libretro-thumbnails](https://github.com/libretro-thumbnails) has wrong and
+  which edition's box Emuji uses instead. Names only: no images. Emuji
+  downloads it at most once a day, so a fix needs no new release.
+- **Never here:** BIOS files, console firmware, encryption keys, games,
+  cover images.
   Firmware that the console maker distributes for free (PS3, PS Vita) is
   downloaded by Emuji from the maker's own site; BIOS files are dumped by
   the user from their own console.
