@@ -1,6 +1,30 @@
 {
   "schema": 1,
   "cores": {
+    "melondsds": {
+      "name": "melonDS DS",
+      "version": "1.4.0",
+      "systems": [
+        "nds"
+      ],
+      "license": "GPL-3.0-or-later",
+      "library": "melondsds_libretro.so",
+      "tag": "melondsds-1.4.0",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/melondsds-1.4.0/melondsds_libretro.so.zip",
+        "sha256": "97490a360d3f062e417451761fae1bf35648cfdb0579b84a375980f6e7d8abc8",
+        "size": 1978866
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/melondsds-1.4.0/melondsds-1.4.0-src.tar.xz",
+        "sha256": "5dd20181f901a906b6991ce3118e80ab596de5ec0d60dec46acfa9a1afa4e537",
+        "size": 473268
+      },
+      "upstream": {
+        "url": "https://github.com/JesseTG/melonds-ds",
+        "commit": "f394adbacb5722ee97c1b37c8064da9a25818310"
+      }
+    },
     "mesen": {
       "name": "Mesen",
       "version": "0.9.9-db07fcf",
@@ -154,5 +178,5 @@
       }
     }
   },
-  "updated": "2026-12-14T02:05:48Z"
+  "updated": "2026-12-14T02:18:32Z"
 }
