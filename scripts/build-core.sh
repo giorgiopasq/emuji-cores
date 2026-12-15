@@ -48,6 +48,18 @@ case "$submodules" in
 esac
 echo "::endgroup::"
 
+# Our changes to the source (cores/<id>/patches/*.patch, in order), applied
+# before the archive, so the published source is the one the binary is
+# built from.
+if compgen -G "$root/cores/$id/patches/*.patch" >/dev/null; then
+  echo "::group::patches"
+  for p in "$root/cores/$id/patches/"*.patch; do
+    echo "applying $(basename "$p")"
+    git -C "$src" apply --whitespace=nowarn "$p"
+  done
+  echo "::endgroup::"
+fi
+
 echo "::group::source archive"
 tarball="$id-$version-src.tar.xz"
 tar --exclude-vcs -C "$dir" -cf - src | xz -T0 -6 > "$out/$tarball"

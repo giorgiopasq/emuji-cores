@@ -83,7 +83,7 @@
       ],
       "license": "GPL-3.0-or-later",
       "source": "https://github.com/libretro/ps2",
-      "version": "b87aa77",
+      "version": "b87aa77-emuji1",
       "commit": "b87aa7746e940e77e55f70d0180e84d452ad2946",
       "library": "pcsx2_libretro.so"
     },
