@@ -7,6 +7,22 @@
 # from its submodule. The core opens no window (no X11 or Wayland), and
 # carries its support files (data, shaders) inside, unpacked on first start.
 set -euo pipefail
+
+if [ "${PLATFORM:-linux}" = windows ]; then
+  # Windows, as the core's own CI: MSVC, the libraries from vcpkg (static,
+  # dynamic C runtime: the Visual C++ runtime ships with Emuji), Windows'
+  # CMake (MSYS2's /usr/bin/link would shadow MSVC's linker otherwise).
+  cmake="/c/Program Files/CMake/bin/cmake.exe"
+  link="$(dirname "$(command -v cl)")/link.exe"
+  export VCPKG_MAX_CONCURRENCY=2
+  "$cmake" --preset windows-ninja -DBUILD_LIBRETRO=ON -DCMAKE_LINKER="$(cygpath -m "$link")" \
+    -DCMAKE_TOOLCHAIN_FILE="$(cygpath -m "$VCPKG_INSTALLATION_ROOT")/scripts/buildsystems/vcpkg.cmake" \
+    -DVCPKG_TARGET_TRIPLET=x64-windows-static-md -DPERL_EXECUTABLE=C:/Strawberry/perl/bin/perl.exe
+  "$cmake" --build build/windows-ninja --config Release --target vita3k_libretro
+  cp "$(find build/windows-ninja -name vita3k_libretro.dll | grep -i release | head -1)" "$OUT/"
+  exit 0
+fi
+
 if ! command -v clang++-20 >/dev/null; then
   sudo apt-get install -y -qq lld lsb-release software-properties-common gnupg libdbus-1-dev wget
   wget -qO /tmp/llvm.sh https://apt.llvm.org/llvm.sh

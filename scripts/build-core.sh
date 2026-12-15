@@ -29,7 +29,7 @@ export PLATFORM="$platform"
 if [ "$platform" = windows ]; then
   library="${library%.so}.dll"
   export EXT=dll
-  export LDFLAGS="${LDFLAGS:-} -static"
+  [ "${TOOLCHAIN:-}" = msvc ] || export LDFLAGS="${LDFLAGS:-} -static"
   # MSYS2's CMake 4 refuses projects that still ask for CMake 2.x policies.
   export CMAKE_POLICY_VERSION_MINIMUM=3.5
 else
@@ -84,7 +84,8 @@ echo "::group::build"
 echo "::endgroup::"
 
 [ -f "$out/$library" ] || { echo "build did not produce $library" >&2; exit 1; }
-strip --strip-unneeded "$out/$library"
+# MSVC builds carry no debug information in Release (binutils' strip is for GCC/Clang ones).
+[ "${TOOLCHAIN:-}" = msvc ] || strip --strip-unneeded "$out/$library"
 if [ "$platform" = windows ]; then
   "$root/scripts/check-deps-windows.sh" "$out/$library"
 else

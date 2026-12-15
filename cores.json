@@ -118,6 +118,9 @@
       "version": "255dd77",
       "commit": "255dd775a7b32dd3f92fb6f82a82d2bcf93f8bc0",
       "library": "dolphin_libretro.so",
+      "windows": {
+        "toolchain": "msvc"
+      },
       "submodules": [
         "Externals/mGBA/mgba",
         "Externals/libusb/libusb",
@@ -167,6 +170,10 @@
       "version": "b18b357",
       "commit": "b18b357e51253bf8804e9fb131df34a492fb4896",
       "library": "rpcs3_libretro.so",
+      "windows": {
+        "toolchain": "clang64",
+        "packages": "clang:p lld:p llvm:p opencv:p glew:p vulkan:p nasm:p"
+      },
       "submodules": [
         "3rdparty/ffmpeg",
         "3rdparty/asmjit/asmjit",
@@ -197,7 +204,10 @@
       "source": "https://github.com/WizzardSK/vita3k-libretro",
       "version": "9e0f0fd",
       "commit": "9e0f0fd54dc8a7bd92f298300cd2893f7a1fe371",
-      "library": "vita3k_libretro.so"
+      "library": "vita3k_libretro.so",
+      "windows": {
+        "toolchain": "msvc"
+      }
     }
   }
 }

@@ -69,8 +69,18 @@ jobs:
           # build is missing or older (or rebuilt with Linux on request).
           def win(c):
               return published.get(c, {}).get("platforms", {}).get("windows-x64", {})
-          wtodo = [c for c, v in cores.items() if v.get("windows")
-                   and (c in todo or win(c).get("version") != v["version"])]
+          # "windows": true is MSYS2 UCRT64; an object names another
+          # toolchain ("clang64" or "msvc") and extra MSYS2 packages.
+          wtodo = []
+          for c, v in cores.items():
+              w = v.get("windows")
+              if not w or not (c in todo or win(c).get("version") != v["version"]):
+                  continue
+              w = w if isinstance(w, dict) else {}
+              tool = w.get("toolchain", "ucrt64")
+              wtodo.append({"core": c, "toolchain": tool,
+                            "msystem": "CLANG64" if tool == "clang64" else "UCRT64",
+                            "packages": w.get("packages", "")})
           print("windows=" + json.dumps(wtodo))
           EOF
           cat "$GITHUB_OUTPUT"
@@ -121,23 +131,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        core: ${{ fromJSON(needs.plan.outputs.windows) }}
+        include: ${{ fromJSON(needs.plan.outputs.windows) }}
     defaults:
       run:
         shell: msys2 {0}
     steps:
       - uses: actions/checkout@v4
+      # MSVC cores: Visual Studio's compiler on the PATH, which MSYS2's shell
+      # then inherits (path-type: inherit) for make, zip and the scripts.
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: matrix.toolchain == 'msvc'
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: UCRT64
+          msystem: ${{ matrix.msystem }}
           update: true
+          path-type: ${{ matrix.toolchain == 'msvc' && 'inherit' || 'minimal' }}
           install: git zip unzip xz make
           pacboy: >-
             toolchain:p cmake:p ninja:p pkgconf:p nasm:p yasm:p python:p
-            zlib:p libpng:p vulkan-headers:p
+            zlib:p libpng:p vulkan-headers:p ${{ matrix.packages }}
       - name: Build ${{ matrix.core }} for Windows
         env:
           PLATFORM: windows
+          TOOLCHAIN: ${{ matrix.toolchain }}
         run: ./scripts/build-core.sh "${{ matrix.core }}" "$(cygpath -u "$RUNNER_TEMP")/work"
       - name: Publish release
         # Git's bash, where gh is (MSYS2's shell doesn't see it).

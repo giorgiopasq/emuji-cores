@@ -4,10 +4,20 @@
 # Bundled libraries only (USE_SYSTEM_LIBS=OFF), so the core loads on any
 # desktop; no X11 input or device database (Emuji gives it input), OpenGL only.
 set -euo pipefail
+if [ "${PLATFORM:-linux}" = windows ]; then
+  # Windows: MSVC, as Dolphin is built there; Windows' CMake (see vita3k).
+  cmake="/c/Program Files/CMake/bin/cmake.exe"
+  link="$(dirname "$(command -v cl)")/link.exe"
+  "$cmake" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLIBRETRO=ON -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl \
+    -DCMAKE_LINKER="$(cygpath -m "$link")" -DUSE_SYSTEM_LIBS=OFF -DUSE_MGBA=OFF -DENABLE_VULKAN=OFF -DENABLE_QT=OFF
+  "$cmake" --build build -j"$JOBS"
+  cp "$(find build -name dolphin_libretro.dll | head -1)" "$OUT/"
+else
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLIBRETRO=ON \
   -DUSE_SYSTEM_LIBS=OFF -DENABLE_HWDB=OFF -DUSE_MGBA=OFF -DENABLE_VULKAN=OFF -DENABLE_X11=OFF
 cmake --build build -j"$JOBS"
 cp "$(find build -name dolphin_libretro.so | head -1)" "$OUT/"
+fi
 
 # Dolphin's Sys folder (game settings, shaders, fonts), laid out as the core
 # expects it: <system dir>/dolphin-emu/Sys.
