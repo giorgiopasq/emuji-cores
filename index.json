@@ -132,22 +132,22 @@
     },
     "pcsx2": {
       "name": "LRPS2",
-      "version": "b87aa77",
+      "version": "b87aa77-emuji1",
       "systems": [
         "ps2"
       ],
       "license": "GPL-3.0-or-later",
       "library": "pcsx2_libretro.so",
-      "tag": "pcsx2-b87aa77-b4",
+      "tag": "pcsx2-b87aa77-emuji1-b8",
       "core": {
-        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/pcsx2-b87aa77-b4/pcsx2_libretro.so.zip",
-        "sha256": "bf6fe59b7f63e5fb339573fd11718b7b822a92224d2a0f8bb3cbe46c8740b72a",
-        "size": 4457769
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/pcsx2-b87aa77-emuji1-b8/pcsx2_libretro.so.zip",
+        "sha256": "915d8a56f18f66a7b4a9390ece68208a8ad0a7f6bc75393b44f9c223d7abf10a",
+        "size": 4458745
       },
       "source": {
-        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/pcsx2-b87aa77-b4/pcsx2-b87aa77-src.tar.xz",
-        "sha256": "7c07a12311780e14dfd37d2db6c3e18ee69f3ab367ce63aed54a52346ed7e1dc",
-        "size": 8166456
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/pcsx2-b87aa77-emuji1-b8/pcsx2-b87aa77-emuji1-src.tar.xz",
+        "sha256": "54e0edb63b368324c2b1b07b8bb34c9916e987ed408ee084970390d0bb3c20a6",
+        "size": 8167568
       },
       "upstream": {
         "url": "https://github.com/libretro/ps2",
@@ -233,5 +233,5 @@
       }
     }
   },
-  "updated": "2026-12-14T15:54:37Z"
+  "updated": "2026-12-15T09:05:43Z"
 }
