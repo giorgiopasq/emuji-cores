@@ -1,0 +1,14 @@
+The UWP text drawer's header leaves the class out of the libretro core,
+but its source still compiled the class on Windows: same guard on both.
+
+--- a/Common/Render/Text/draw_text_uwp.cpp
++++ b/Common/Render/Text/draw_text_uwp.cpp
+@@ -11,7 +11,7 @@
+ #include "Common/StringUtils.h"
+ #include "Common/File/Path.h"
+ 
+-#if defined(_WIN32)
++#if defined(_WIN32) && !defined(__LIBRETRO__)
+ 
+ #include <string>
+ #include <cmath>
