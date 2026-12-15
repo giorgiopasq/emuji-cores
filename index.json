@@ -54,6 +54,27 @@
       "upstream": {
         "url": "https://github.com/JesseTG/melonds-ds",
         "commit": "f394adbacb5722ee97c1b37c8064da9a25818310"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "1.4.0",
+          "library": "melondsds_libretro.dll",
+          "tag": "melondsds-1.4.0-win-b12",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/melondsds-1.4.0-win-b12/melondsds_libretro.dll.zip",
+            "sha256": "d6d2856bee29ffa062d752c8ea9429559e85e5d121e7867c5697d45d13b58f48",
+            "size": 2220383
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/melondsds-1.4.0-win-b12/melondsds-1.4.0-src.tar.xz",
+            "sha256": "4ec8b4d0699a4f9df9f98009419db990812aaec7cdd4e1e236753da62a04b845",
+            "size": 472544
+          },
+          "upstream": {
+            "url": "https://github.com/JesseTG/melonds-ds",
+            "commit": "f394adbacb5722ee97c1b37c8064da9a25818310"
+          }
+        }
       }
     },
     "mesen": {
@@ -78,6 +99,27 @@
       "upstream": {
         "url": "https://github.com/libretro/Mesen",
         "commit": "db07fcfce64cb09e95b4c61bff39d94c457eeddb"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "0.9.9-db07fcf",
+          "library": "mesen_libretro.dll",
+          "tag": "mesen-0.9.9-db07fcf-win-b12",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mesen-0.9.9-db07fcf-win-b12/mesen_libretro.dll.zip",
+            "sha256": "376693386dac95cc0c52eefe25134ee094786194dfda51481ff035ff7d15a939",
+            "size": 1308403
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mesen-0.9.9-db07fcf-win-b12/mesen-0.9.9-db07fcf-src.tar.xz",
+            "sha256": "8bfb44477913ef811e2f5de8bf238320eb6cad819937cffbab0e9cbd1bd27ed9",
+            "size": 650156
+          },
+          "upstream": {
+            "url": "https://github.com/libretro/Mesen",
+            "commit": "db07fcfce64cb09e95b4c61bff39d94c457eeddb"
+          }
+        }
       }
     },
     "mgba": {
@@ -128,6 +170,27 @@
       "upstream": {
         "url": "https://github.com/libretro/mupen64plus-libretro-nx",
         "commit": "8623e490a8773fcb6c10f424cebbdb0ac44e88ea"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "8623e49",
+          "library": "mupen64plus_next_libretro.dll",
+          "tag": "mupen64plus_next-8623e49-win-b12",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mupen64plus_next-8623e49-win-b12/mupen64plus_next_libretro.dll.zip",
+            "sha256": "ac9f403bc3851054f025af6dcfae48463e3d990b234c2ee2f5a865c2e78e3aa4",
+            "size": 1945446
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mupen64plus_next-8623e49-win-b12/mupen64plus_next-8623e49-src.tar.xz",
+            "sha256": "faf8248cfce6ae7a902d5359776974357c4a6618a37ed8ffd212bb3aa3558372",
+            "size": 8635940
+          },
+          "upstream": {
+            "url": "https://github.com/libretro/mupen64plus-libretro-nx",
+            "commit": "8623e490a8773fcb6c10f424cebbdb0ac44e88ea"
+          }
+        }
       }
     },
     "pcsx2": {
@@ -152,6 +215,27 @@
       "upstream": {
         "url": "https://github.com/libretro/ps2",
         "commit": "b87aa7746e940e77e55f70d0180e84d452ad2946"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "b87aa77-emuji1",
+          "library": "pcsx2_libretro.dll",
+          "tag": "pcsx2-b87aa77-emuji1-win-b12",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/pcsx2-b87aa77-emuji1-win-b12/pcsx2_libretro.dll.zip",
+            "sha256": "91d8b6851ad1b9f7d1c1f9f14fa81ad7b45260c145ad9c00dccb6ef775e5655c",
+            "size": 4716358
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/pcsx2-b87aa77-emuji1-win-b12/pcsx2-b87aa77-emuji1-src.tar.xz",
+            "sha256": "14bdb5bd2e0976fdf7d9abf9d564461660e1c9f9d0df223c368519e370ef19ff",
+            "size": 8156728
+          },
+          "upstream": {
+            "url": "https://github.com/libretro/ps2",
+            "commit": "b87aa7746e940e77e55f70d0180e84d452ad2946"
+          }
+        }
       }
     },
     "ppsspp": {
@@ -230,6 +314,27 @@
       "upstream": {
         "url": "https://github.com/snes9xgit/snes9x",
         "commit": "921f9f7b83660eb44ad263022a57a4a029057c37"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "1.63",
+          "library": "snes9x_libretro.dll",
+          "tag": "snes9x-1.63-win-b12",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/snes9x-1.63-win-b12/snes9x_libretro.dll.zip",
+            "sha256": "987c544b625f1b4075d74888129c9c6fcaf9e520007380820ad025042ab7b03b",
+            "size": 1043896
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/snes9x-1.63-win-b12/snes9x-1.63-src.tar.xz",
+            "sha256": "1ce82b34ce1ca5f0bb1ebfc05e13cf56624af997ccc2ae3eb8811ec0c11a3aff",
+            "size": 3796524
+          },
+          "upstream": {
+            "url": "https://github.com/snes9xgit/snes9x",
+            "commit": "921f9f7b83660eb44ad263022a57a4a029057c37"
+          }
+        }
       }
     },
     "swanstation": {
@@ -254,6 +359,27 @@
       "upstream": {
         "url": "https://github.com/libretro/swanstation",
         "commit": "c79458aa0b1ec2b19705e4d1f2a9971db9b2590e"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "c79458a",
+          "library": "swanstation_libretro.dll",
+          "tag": "swanstation-c79458a-win-b12",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-win-b12/swanstation_libretro.dll.zip",
+            "sha256": "8fbb3275ff43b5ecef0fb166aee1ee9e40e4eb1fa09f46c293a8e25bfcdc022c",
+            "size": 2977745
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-win-b12/swanstation-c79458a-src.tar.xz",
+            "sha256": "3723e5a5ba0aec1eb2f793a2d131fc7c59899f7b952e41a4f87985b344aed22d",
+            "size": 2550316
+          },
+          "upstream": {
+            "url": "https://github.com/libretro/swanstation",
+            "commit": "c79458aa0b1ec2b19705e4d1f2a9971db9b2590e"
+          }
+        }
       }
     },
     "vita3k": {
@@ -281,5 +407,5 @@
       }
     }
   },
-  "updated": "2026-12-15T16:23:42Z"
+  "updated": "2026-12-15T17:21:40Z"
 }
