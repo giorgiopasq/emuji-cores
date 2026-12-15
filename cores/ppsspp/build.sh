@@ -5,7 +5,7 @@ set -euo pipefail
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLIBRETRO=ON \
   -DUSE_DISCORD=OFF -DUSE_MINIUPNPC=OFF -DUNITTEST=OFF -DHEADLESS=OFF
 cmake --build build -j"$JOBS" --target ppsspp_libretro
-cp "$(find build -name ppsspp_libretro.so | head -1)" "$OUT/"
+cp "$(find build -name ppsspp_libretro.$EXT | head -1)" "$OUT/"
 
 # Support files (firmware fonts, compat.ini...) from the same source tree,
 # laid out as the core expects them: <system dir>/PPSSPP/...

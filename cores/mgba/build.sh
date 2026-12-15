@@ -9,4 +9,4 @@ cmake -B build -DCMAKE_BUILD_TYPE=Release \
   -DUSE_SQLITE3=OFF -DUSE_LZMA=OFF -DUSE_ELF=OFF -DUSE_EDITLINE=OFF -DUSE_DISCORD_RPC=OFF \
   -DUSE_EPOXY=OFF -DUSE_LUA=OFF -DUSE_JSON_C=OFF -DENABLE_SCRIPTING=OFF
 cmake --build build -j"$JOBS"
-cp "$(find build -name mgba_libretro.so | head -1)" "$OUT/"
+cp "$(find build -name mgba_libretro.$EXT | head -1)" "$OUT/"

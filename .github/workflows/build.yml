@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       cores: ${{ steps.plan.outputs.cores }}
+      windows: ${{ steps.plan.outputs.windows }}
     steps:
       - uses: actions/checkout@v4
       - name: Latest index.json
@@ -64,6 +65,13 @@ jobs:
                       if published.get(c, {}).get("upstream", {}).get("commit") != v["commit"]
                       or published.get(c, {}).get("version") != v["version"]]
           print("cores=" + json.dumps(todo))
+          # Windows builds: the cores marked "windows": true whose Windows
+          # build is missing or older (or rebuilt with Linux on request).
+          def win(c):
+              return published.get(c, {}).get("platforms", {}).get("windows-x64", {})
+          wtodo = [c for c, v in cores.items() if v.get("windows")
+                   and (c in todo or win(c).get("version") != v["version"])]
+          print("windows=" + json.dumps(wtodo))
           EOF
           cat "$GITHUB_OUTPUT"
 
@@ -105,9 +113,54 @@ jobs:
           name: fragment-${{ matrix.core }}
           path: ${{ runner.temp }}/work/${{ matrix.core }}/out/${{ matrix.core }}.json
 
+  build-windows:
+    needs: plan
+    if: needs.plan.outputs.windows != '[]'
+    runs-on: windows-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        core: ${{ fromJSON(needs.plan.outputs.windows) }}
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: git zip unzip xz make
+          pacboy: >-
+            toolchain:p cmake:p ninja:p pkgconf:p nasm:p yasm:p python:p
+            zlib:p libpng:p vulkan-headers:p
+      - name: Build ${{ matrix.core }} for Windows
+        env:
+          PLATFORM: windows
+        run: ./scripts/build-core.sh "${{ matrix.core }}" "$(cygpath -u "$RUNNER_TEMP")/work"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM: windows
+        run: |
+          out="$(cygpath -u "$RUNNER_TEMP")/work/${{ matrix.core }}/out"
+          tag=$(python3 -c 'import json,sys; v=next(iter(json.load(open(sys.argv[1])).values())); print(v["platforms"]["windows-x64"]["tag"])' "$out/${{ matrix.core }}-windows.json")
+          notes="Windows build by CI from ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. The -src archive is the complete source of this build."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "release $tag already exists: releases are never modified" >&2
+            exit 1
+          fi
+          files=$(find "$out" -maxdepth 1 -type f ! -name '*.json')
+          gh release create "$tag" --title "${{ matrix.core }} for Windows (build ${{ github.run_number }})" --notes "$notes" $files
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fragment-win-${{ matrix.core }}
+          path: ${{ runner.temp }}/work/${{ matrix.core }}/out/${{ matrix.core }}-windows.json
+
   index:
-    needs: build
-    if: always() && needs.build.result != 'skipped'
+    needs: [build, build-windows]
+    if: always() && (needs.build.result != 'skipped' || needs.build-windows.result != 'skipped')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

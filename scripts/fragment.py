@@ -11,7 +11,8 @@ repo = os.environ.get("GITHUB_REPOSITORY", "giorgiopasq/emuji-cores")
 # bit-for-bit reproducible, so re-uploading files under an existing tag
 # would break the checksums an older index.json points to.
 build = os.environ.get("GITHUB_RUN_NUMBER", "local")
-tag = f"{core_id}-{core['version']}-b{build}"
+windows = os.environ.get("PLATFORM") == "windows"
+tag = f"{core_id}-{core['version']}-{'win-' if windows else ''}b{build}"
 base = f"https://github.com/{repo}/releases/download/{tag}/"
 
 def entry(name):
@@ -22,17 +23,22 @@ def entry(name):
             h.update(chunk)
     return {"url": base + name, "sha256": h.hexdigest(), "size": os.path.getsize(path)}
 
+library = core["library"][:-3] + ".dll" if windows else core["library"]
 item = {
     "name": core["name"],
     "version": core["version"],
     "systems": core["systems"],
     "license": core["license"],
-    "library": core["library"],
+    "library": library,
     "tag": tag,
-    "core": entry(core["library"] + ".zip"),
+    "core": entry(library + ".zip"),
     "source": entry(f"{core_id}-{core['version']}-src.tar.xz"),
     "upstream": {"url": core["source"], "commit": core["commit"]},
 }
 if "assets" in core:
     item["assets"] = dict(entry(core["assets"]["file"]), check=core["assets"]["check"])
+if windows:
+    # Under the core's entry, beside the Linux build (see update-index.py).
+    keep = ("version", "library", "tag", "core", "source", "upstream", "assets")
+    item = {"platforms": {"windows-x64": {k: v for k, v in item.items() if k in keep}}}
 print(json.dumps({core_id: item}, indent=2))

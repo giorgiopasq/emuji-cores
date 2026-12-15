@@ -13,7 +13,8 @@
       "source": "https://github.com/mgba-emu/mgba",
       "version": "0.10.5",
       "commit": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2",
-      "library": "mgba_libretro.so"
+      "library": "mgba_libretro.so",
+      "windows": true
     },
     "mesen": {
       "name": "Mesen",
@@ -24,7 +25,8 @@
       "source": "https://github.com/libretro/Mesen",
       "version": "0.9.9-db07fcf",
       "commit": "db07fcfce64cb09e95b4c61bff39d94c457eeddb",
-      "library": "mesen_libretro.so"
+      "library": "mesen_libretro.so",
+      "windows": true
     },
     "snes9x": {
       "name": "Snes9x",
@@ -37,6 +39,7 @@
       "version": "1.63",
       "commit": "921f9f7b83660eb44ad263022a57a4a029057c37",
       "library": "snes9x_libretro.so",
+      "windows": true,
       "submodules": "none"
     },
     "melondsds": {
@@ -48,7 +51,8 @@
       "source": "https://github.com/JesseTG/melonds-ds",
       "version": "1.4.0",
       "commit": "f394adbacb5722ee97c1b37c8064da9a25818310",
-      "library": "melondsds_libretro.so"
+      "library": "melondsds_libretro.so",
+      "windows": true
     },
     "swanstation": {
       "name": "SwanStation",
@@ -59,7 +63,8 @@
       "source": "https://github.com/libretro/swanstation",
       "version": "c79458a",
       "commit": "c79458aa0b1ec2b19705e4d1f2a9971db9b2590e",
-      "library": "swanstation_libretro.so"
+      "library": "swanstation_libretro.so",
+      "windows": true
     },
     "ppsspp": {
       "name": "PPSSPP",
@@ -71,6 +76,7 @@
       "version": "2.0",
       "commit": "30ac244e064748164c2ea4a135a597761aa1ab63",
       "library": "ppsspp_libretro.so",
+      "windows": true,
       "assets": {
         "file": "PPSSPP.zip",
         "check": "PPSSPP/compat.ini"
@@ -85,7 +91,8 @@
       "source": "https://github.com/libretro/ps2",
       "version": "b87aa77-emuji1",
       "commit": "b87aa7746e940e77e55f70d0180e84d452ad2946",
-      "library": "pcsx2_libretro.so"
+      "library": "pcsx2_libretro.so",
+      "windows": true
     },
     "mupen64plus_next": {
       "name": "Mupen64Plus-Next",
@@ -97,6 +104,7 @@
       "version": "8623e49",
       "commit": "8623e490a8773fcb6c10f424cebbdb0ac44e88ea",
       "library": "mupen64plus_next_libretro.so",
+      "windows": true,
       "submodules": "none"
     },
     "dolphin": {

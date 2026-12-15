@@ -4,4 +4,4 @@
 set -euo pipefail
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j"$JOBS"
-cp "$(find build -name melondsds_libretro.so | head -1)" "$OUT/"
+cp "$(find build -name melondsds_libretro.$EXT | head -1)" "$OUT/"

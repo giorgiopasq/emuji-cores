@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# build-core.sh <id> [workdir]
+# build-core.sh <id> [workdir]          PLATFORM=linux (default) or windows
 # Fetches the exact source listed in cores.json, archives it (the GPL asks us
 # to publish the source of every binary we distribute), builds the core with
 # cores/<id>/build.sh, checks its library dependencies and writes:
@@ -21,6 +21,18 @@ commit="$(field commit)"
 version="$(field version)"
 library="$(field library)"
 [ -n "$commit" ] || { echo "unknown core: $id" >&2; exit 1; }
+
+# Windows (MSYS2 UCRT64): the same recipe makes <name>_libretro.dll; the C
+# and C++ runtimes are linked in, so the DLL needs only Windows' own.
+platform="${PLATFORM:-linux}"
+export PLATFORM="$platform"
+if [ "$platform" = windows ]; then
+  library="${library%.so}.dll"
+  export EXT=dll
+  export LDFLAGS="${LDFLAGS:-} -static"
+else
+  export EXT=so
+fi
 
 dir="$work/$id"
 src="$dir/src"
@@ -71,8 +83,15 @@ echo "::endgroup::"
 
 [ -f "$out/$library" ] || { echo "build did not produce $library" >&2; exit 1; }
 strip --strip-unneeded "$out/$library"
-"$root/scripts/check-deps.sh" "$out/$library"
+if [ "$platform" = windows ]; then
+  "$root/scripts/check-deps-windows.sh" "$out/$library"
+else
+  "$root/scripts/check-deps.sh" "$out/$library"
+fi
 ( cd "$out" && rm -f "$library.zip" && zip -q -9 "$library.zip" "$library" && rm "$library" )
 
-python3 "$root/scripts/fragment.py" "$root/cores.json" "$id" "$out" > "$out/$id.json"
-cat "$out/$id.json"
+# The fragment's name tells the platforms apart (both are merged in one place).
+fragment="$out/$id.json"
+[ "$platform" = windows ] && fragment="$out/$id-windows.json"
+python3 "$root/scripts/fragment.py" "$root/cores.json" "$id" "$out" > "$fragment"
+cat "$fragment"
