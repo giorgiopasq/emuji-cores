@@ -184,6 +184,30 @@
         "check": "PPSSPP/compat.ini"
       }
     },
+    "rpcs3": {
+      "name": "RPCS3",
+      "version": "b18b357",
+      "systems": [
+        "ps3"
+      ],
+      "license": "GPL-2.0-only",
+      "library": "rpcs3_libretro.so",
+      "tag": "rpcs3-b18b357-b10",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/rpcs3-b18b357-b10/rpcs3_libretro.so.zip",
+        "sha256": "11339a184a9d3f142bed3edac5c1341a36196aa5d653d7d71c4a28e96c6d7588",
+        "size": 34152061
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/rpcs3-b18b357-b10/rpcs3-b18b357-src.tar.xz",
+        "sha256": "7874b80e6a72340e275a393ede14e3911f223f6f498d17fd068f02c7d7f80e94",
+        "size": 53418692
+      },
+      "upstream": {
+        "url": "https://github.com/WizzardSK/rpcs3-libretro",
+        "commit": "b18b357e51253bf8804e9fb131df34a492fb4896"
+      }
+    },
     "snes9x": {
       "name": "Snes9x",
       "version": "1.63",
@@ -231,7 +255,31 @@
         "url": "https://github.com/libretro/swanstation",
         "commit": "c79458aa0b1ec2b19705e4d1f2a9971db9b2590e"
       }
+    },
+    "vita3k": {
+      "name": "Vita3K",
+      "version": "9e0f0fd",
+      "systems": [
+        "psvita"
+      ],
+      "license": "GPL-2.0-only",
+      "library": "vita3k_libretro.so",
+      "tag": "vita3k-9e0f0fd-b10",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/vita3k-9e0f0fd-b10/vita3k_libretro.so.zip",
+        "sha256": "ac57d8ec6e1547c4a66cddb9133f85fafd62803d9b5ccb9a7f54909b4e331828",
+        "size": 9856332
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/vita3k-9e0f0fd-b10/vita3k-9e0f0fd-src.tar.xz",
+        "sha256": "0c30b829c53719e2b4931414e560a5f19fdd96c2850bea29bd6fc66b27a633ff",
+        "size": 45554396
+      },
+      "upstream": {
+        "url": "https://github.com/WizzardSK/vita3k-libretro",
+        "commit": "9e0f0fd54dc8a7bd92f298300cd2893f7a1fe371"
+      }
     }
   },
-  "updated": "2026-12-15T09:05:43Z"
+  "updated": "2026-12-15T16:23:42Z"
 }
