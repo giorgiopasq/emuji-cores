@@ -58,8 +58,11 @@ jobs:
           elif requested:
               todo = [c for c in requested if c in cores]
           else:
+              # A new source commit, or a new version of ours (a patch
+              # or recipe change bumps it: "b87aa77-emuji1").
               todo = [c for c, v in cores.items()
-                      if published.get(c, {}).get("upstream", {}).get("commit") != v["commit"]]
+                      if published.get(c, {}).get("upstream", {}).get("commit") != v["commit"]
+                      or published.get(c, {}).get("version") != v["version"]]
           print("cores=" + json.dumps(todo))
           EOF
           cat "$GITHUB_OUTPUT"
