@@ -11,7 +11,7 @@ repo = os.environ.get("GITHUB_REPOSITORY", "giorgiopasq/emuji-cores")
 # bit-for-bit reproducible, so re-uploading files under an existing tag
 # would break the checksums an older index.json points to.
 build = os.environ.get("GITHUB_RUN_NUMBER", "local")
-windows = os.environ.get("PLATFORM") == "windows"
+windows = os.environ.get("EMUJI_PLATFORM") == "windows"
 tag = f"{core_id}-{core['version']}-{'win-' if windows else ''}b{build}"
 base = f"https://github.com/{repo}/releases/download/{tag}/"
 

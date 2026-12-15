@@ -76,7 +76,9 @@
       "version": "2.0",
       "commit": "30ac244e064748164c2ea4a135a597761aa1ab63",
       "library": "ppsspp_libretro.so",
-      "windows": true,
+      "windows": {
+        "toolchain": "msvc"
+      },
       "assets": {
         "file": "PPSSPP.zip",
         "check": "PPSSPP/compat.ini"

@@ -152,7 +152,7 @@ jobs:
             zlib:p libpng:p vulkan-headers:p ${{ matrix.packages }}
       - name: Build ${{ matrix.core }} for Windows
         env:
-          PLATFORM: windows
+          EMUJI_PLATFORM: windows
           TOOLCHAIN: ${{ matrix.toolchain }}
         run: ./scripts/build-core.sh "${{ matrix.core }}" "$(cygpath -u "$RUNNER_TEMP")/work"
       - name: Publish release
@@ -160,7 +160,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          PLATFORM: windows
+          EMUJI_PLATFORM: windows
         run: |
           out="$(cygpath -u "$RUNNER_TEMP")/work/${{ matrix.core }}/out"
           tag=$(python3 -c 'import json,sys; v=next(iter(json.load(open(sys.argv[1])).values())); print(v["platforms"]["windows-x64"]["tag"])' "$out/${{ matrix.core }}-windows.json")

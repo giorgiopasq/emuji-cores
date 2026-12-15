@@ -4,7 +4,7 @@
 # Bundled libraries only (USE_SYSTEM_LIBS=OFF), so the core loads on any
 # desktop; no X11 input or device database (Emuji gives it input), OpenGL only.
 set -euo pipefail
-if [ "${PLATFORM:-linux}" = windows ]; then
+if [ "${EMUJI_PLATFORM:-linux}" = windows ]; then
   # Windows: MSVC, as Dolphin is built there; Windows' CMake (see vita3k).
   cmake="/c/Program Files/CMake/bin/cmake.exe"
   link="$(dirname "$(command -v cl)")/link.exe"

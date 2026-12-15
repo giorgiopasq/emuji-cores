@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# build-core.sh <id> [workdir]          PLATFORM=linux (default) or windows
+# build-core.sh <id> [workdir]          EMUJI_PLATFORM=linux (default) or windows
 # Fetches the exact source listed in cores.json, archives it (the GPL asks us
 # to publish the source of every binary we distribute), builds the core with
 # cores/<id>/build.sh, checks its library dependencies and writes:
@@ -22,14 +22,23 @@ version="$(field version)"
 library="$(field library)"
 [ -n "$commit" ] || { echo "unknown core: $id" >&2; exit 1; }
 
+# EMUJI_PLATFORM, not PLATFORM: Visual Studio's environment sets Platform=x64,
+# and Windows' variable names ignore case.
 # Windows (MSYS2 UCRT64): the same recipe makes <name>_libretro.dll; the C
 # and C++ runtimes are linked in, so the DLL needs only Windows' own.
-platform="${PLATFORM:-linux}"
-export PLATFORM="$platform"
+platform="${EMUJI_PLATFORM:-linux}"
+export EMUJI_PLATFORM="$platform"
 if [ "$platform" = windows ]; then
   library="${library%.so}.dll"
   export EXT=dll
-  [ "${TOOLCHAIN:-}" = msvc ] || export LDFLAGS="${LDFLAGS:-} -static"
+  if [ "${TOOLCHAIN:-}" = msvc ]; then
+    # Visual Studio's compiler and linker, and Windows' CMake, ahead of
+    # MSYS2's (whose /usr/bin/link is not a linker).
+    export PATH="$(dirname "$(command -v cl)"):/c/Program Files/CMake/bin:$PATH"
+    export CC=cl CXX=cl
+  else
+    export LDFLAGS="${LDFLAGS:-} -static"
+  fi
   # MSYS2's CMake 4 refuses projects that still ask for CMake 2.x policies.
   export CMAKE_POLICY_VERSION_MINIMUM=3.5
 else

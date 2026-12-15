@@ -8,7 +8,7 @@
 # carries its support files (data, shaders) inside, unpacked on first start.
 set -euo pipefail
 
-if [ "${PLATFORM:-linux}" = windows ]; then
+if [ "${EMUJI_PLATFORM:-linux}" = windows ]; then
   # Windows, as the core's own CI: MSVC, the libraries from vcpkg (static,
   # dynamic C runtime: the Visual C++ runtime ships with Emuji), Windows'
   # CMake (MSYS2's /usr/bin/link would shadow MSVC's linker otherwise).

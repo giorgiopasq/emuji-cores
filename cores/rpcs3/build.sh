@@ -10,7 +10,7 @@
 # loads on any desktop.
 set -euo pipefail
 
-if [ "${PLATFORM:-linux}" = windows ]; then
+if [ "${EMUJI_PLATFORM:-linux}" = windows ]; then
   # Windows, as the core's own CI builds it: MSYS2 CLANG64, LLVM linked
   # statically, a static FFmpeg built here, libc++ and the other runtimes
   # linked in (their .a copied over the import libraries).
