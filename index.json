@@ -146,6 +146,27 @@
       "upstream": {
         "url": "https://github.com/mgba-emu/mgba",
         "commit": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "0.10.5",
+          "library": "mgba_libretro.dll",
+          "tag": "mgba-0.10.5-win-b14",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mgba-0.10.5-win-b14/mgba_libretro.dll.zip",
+            "sha256": "49384e23aff29780766b6af73c6b045329ecab300d84b3dc7aff93493d08b552",
+            "size": 551140
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/mgba-0.10.5-win-b14/mgba-0.10.5-src.tar.xz",
+            "sha256": "d7b7145819e2cec49c72461b8fe43b0cc88402c8b321be6fc695ea88330361d5",
+            "size": 11343700
+          },
+          "upstream": {
+            "url": "https://github.com/mgba-emu/mgba",
+            "commit": "26b7884bc25a5933960f3cdcd98bac1ae14d42e2"
+          }
+        }
       }
     },
     "mupen64plus_next": {
@@ -407,5 +428,5 @@
       }
     }
   },
-  "updated": "2026-12-15T17:21:40Z"
+  "updated": "2026-12-15T17:48:16Z"
 }
