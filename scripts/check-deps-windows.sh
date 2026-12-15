@@ -6,7 +6,7 @@
 # runtimes of MinGW must be linked in. MSVC builds may use the Visual C++
 # runtime: Emuji's Windows package carries it beside emuji.exe.
 set -euo pipefail
-allowed='^(kernel32|user32|gdi32|advapi32|shell32|shlwapi|ole32|oleaut32|ws2_32|wsock32|winmm|version|setupapi|imm32|comdlg32|comctl32|bcrypt|crypt32|secur32|ncrypt|dbghelp|iphlpapi|dnsapi|userenv|hid|xinput1_4|xinput9_1_0|dinput8|dsound|d3d9|d3d11|d3d12|dxgi|d3dcompiler_47|opengl32|glu32|vulkan-1|ntdll|powrprof|cfgmgr32|winhttp|wininet|mf|mfplat|mfreadwrite|mfuuid|avrt|ksuser|propsys|dwmapi|uxtheme|msvcrt|ucrtbase|vcruntime140|vcruntime140_1|msvcp140|msvcp140_1|msvcp140_2|concrt140|api-ms-win-[a-z0-9-]+)\.dll$'
+allowed='^(kernel32|user32|gdi32|advapi32|shell32|shlwapi|ole32|oleaut32|ws2_32|wsock32|winmm|version|setupapi|imm32|comdlg32|comctl32|bcrypt|crypt32|secur32|ncrypt|dbghelp|iphlpapi|dnsapi|userenv|hid|xinput1_4|xinput9_1_0|dinput8|dsound|d3d9|d3d11|d3d12|dxgi|d3dcompiler_47|opengl32|glu32|vulkan-1|ntdll|powrprof|cfgmgr32|winhttp|wininet|mf|mfplat|mfreadwrite|mfuuid|avrt|ksuser|propsys|dwmapi|uxtheme|pdh|psapi|rpcrt4|netapi32|mpr|normaliz|shcore|wtsapi32|dwrite|d2d1|windowscodecs|xaudio2_9|mmdevapi|winusb|msvcrt|ucrtbase|vcruntime140|vcruntime140_1|msvcp140|msvcp140_1|msvcp140_2|concrt140|api-ms-win-[a-z0-9-]+)\.dll$'
 names=$(objdump -p "$1" | awk '/DLL Name:/ {print tolower($3)}')
 bad=$(echo "$names" | grep -Ev "$allowed" || true)
 if [ -n "$bad" ]; then
