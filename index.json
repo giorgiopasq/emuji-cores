@@ -311,6 +311,27 @@
       "upstream": {
         "url": "https://github.com/WizzardSK/rpcs3-libretro",
         "commit": "b18b357e51253bf8804e9fb131df34a492fb4896"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "b18b357",
+          "library": "rpcs3_libretro.dll",
+          "tag": "rpcs3-b18b357-win-b16",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/rpcs3-b18b357-win-b16/rpcs3_libretro.dll.zip",
+            "sha256": "3360fcfa5bf5aed0323499ff097cfc6b2bbe8d92f8f8073b58120ca0905bc2fc",
+            "size": 44075219
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/rpcs3-b18b357-win-b16/rpcs3-b18b357-src.tar.xz",
+            "sha256": "3ff56c0dcf8bb658f845bd8eabdf3f0fc206134b1cb172d863e77a2b93f5d756",
+            "size": 51628708
+          },
+          "upstream": {
+            "url": "https://github.com/WizzardSK/rpcs3-libretro",
+            "commit": "b18b357e51253bf8804e9fb131df34a492fb4896"
+          }
+        }
       }
     },
     "snes9x": {
@@ -428,5 +449,5 @@
       }
     }
   },
-  "updated": "2026-12-15T17:48:16Z"
+  "updated": "2026-12-15T18:22:21Z"
 }
