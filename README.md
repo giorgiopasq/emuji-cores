@@ -17,6 +17,8 @@ version is raised, and checked by its SHA-256 when Emuji downloads it.
 | LRPS2 | PlayStation 2 | [libretro/ps2](https://github.com/libretro/ps2) | GPL-3.0+ |
 | Mupen64Plus-Next | Nintendo 64 (GLideN64 only) | [libretro/mupen64plus-libretro-nx](https://github.com/libretro/mupen64plus-libretro-nx) | GPL-2.0+ |
 | Dolphin | GameCube, Wii | [libretro/dolphin](https://github.com/libretro/dolphin) | GPL-2.0+ |
+| RPCS3 (experimental) | PlayStation 3 | [WizzardSK/rpcs3-libretro](https://github.com/WizzardSK/rpcs3-libretro) | GPL-2.0 |
+| Vita3K (experimental) | PlayStation Vita | [WizzardSK/vita3k-libretro](https://github.com/WizzardSK/vita3k-libretro) | GPL-2.0 |
 
 ## What is here, what never is
 

@@ -147,6 +147,49 @@
         "file": "Dolphin.zip",
         "check": "dolphin-emu/Sys/totaldb.dsy"
       }
+    },
+    "rpcs3": {
+      "name": "RPCS3",
+      "systems": [
+        "ps3"
+      ],
+      "license": "GPL-2.0-only",
+      "license_note": "Experimental libretro port. LLVM (Apache-2.0 WITH LLVM-exception) is linked in from RPCS3's CI image.",
+      "source": "https://github.com/WizzardSK/rpcs3-libretro",
+      "version": "b18b357",
+      "commit": "b18b357e51253bf8804e9fb131df34a492fb4896",
+      "library": "rpcs3_libretro.so",
+      "submodules": [
+        "3rdparty/ffmpeg",
+        "3rdparty/asmjit/asmjit",
+        "3rdparty/glslang/glslang",
+        "3rdparty/pugixml",
+        "3rdparty/yaml-cpp/yaml-cpp",
+        "3rdparty/libpng/libpng",
+        "3rdparty/libusb/libusb",
+        "3rdparty/curl/curl",
+        "3rdparty/wolfssl/wolfssl",
+        "3rdparty/SoundTouch/soundtouch",
+        "3rdparty/miniupnp/miniupnp",
+        "3rdparty/rtmidi/rtmidi",
+        "3rdparty/zstd/zstd",
+        "3rdparty/stblib/stb",
+        "3rdparty/fusion/fusion",
+        "3rdparty/GPUOpen/VulkanMemoryAllocator",
+        "3rdparty/protobuf/protobuf"
+      ]
+    },
+    "vita3k": {
+      "name": "Vita3K",
+      "systems": [
+        "psvita"
+      ],
+      "license": "GPL-2.0-only",
+      "license_note": "Experimental libretro port.",
+      "source": "https://github.com/WizzardSK/vita3k-libretro",
+      "version": "9e0f0fd",
+      "commit": "9e0f0fd54dc8a7bd92f298300cd2893f7a1fe371",
+      "library": "vita3k_libretro.so"
     }
   }
 }
