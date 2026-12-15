@@ -30,6 +30,33 @@
         "sha256": "ea0d1487a34d4225045630364dee7992540fa23207b74d561a20e55e6e39a2c3",
         "size": 3284600,
         "check": "dolphin-emu/Sys/totaldb.dsy"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "255dd77",
+          "library": "dolphin_libretro.dll",
+          "tag": "dolphin-255dd77-win-b18",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/dolphin-255dd77-win-b18/dolphin_libretro.dll.zip",
+            "sha256": "ce710524f09a7558d91ce04a340273eeffbb9f03d245ba67962e4b8e2d6456da",
+            "size": 6000001
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/dolphin-255dd77-win-b18/dolphin-255dd77-src.tar.xz",
+            "sha256": "fc145a23a2a016450226b543e05f96a25d41cf60ae6e2bb731fce6b78d8aac3f",
+            "size": 64071220
+          },
+          "upstream": {
+            "url": "https://github.com/libretro/dolphin",
+            "commit": "255dd775a7b32dd3f92fb6f82a82d2bcf93f8bc0"
+          },
+          "assets": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/dolphin-255dd77-win-b18/Dolphin.zip",
+            "sha256": "911ba5ed3a3fd77b75bb032f7b82700733ac83dff5b2f0022bf4b7805d19a884",
+            "size": 3284600,
+            "check": "dolphin-emu/Sys/totaldb.dsy"
+          }
+        }
       }
     },
     "melondsds": {
@@ -287,6 +314,33 @@
         "sha256": "3bd533a906b0db341f16f1560480479cc4cb31e62b7e27b039e69a423df5d767",
         "size": 10963534,
         "check": "PPSSPP/compat.ini"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "2.0",
+          "library": "ppsspp_libretro.dll",
+          "tag": "ppsspp-2.0-win-b18",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/ppsspp-2.0-win-b18/ppsspp_libretro.dll.zip",
+            "sha256": "ef37a34f2982ebb21e535925fe9fef26abe19b019b680b5ce69ea07efc97a32d",
+            "size": 6408847
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/ppsspp-2.0-win-b18/ppsspp-2.0-src.tar.xz",
+            "sha256": "4b84ff2e5792aec80e19d2da7f1b06af93fa44fc2cc6a53d889916919834ac27",
+            "size": 160902528
+          },
+          "upstream": {
+            "url": "https://github.com/hrydgard/ppsspp",
+            "commit": "30ac244e064748164c2ea4a135a597761aa1ab63"
+          },
+          "assets": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/ppsspp-2.0-win-b18/PPSSPP.zip",
+            "sha256": "c485bb64856b14beabd235166f838a3b8180fb817f12f78fdeb92b09cb7ac02e",
+            "size": 10963534,
+            "check": "PPSSPP/compat.ini"
+          }
+        }
       }
     },
     "rpcs3": {
@@ -446,8 +500,29 @@
       "upstream": {
         "url": "https://github.com/WizzardSK/vita3k-libretro",
         "commit": "9e0f0fd54dc8a7bd92f298300cd2893f7a1fe371"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "9e0f0fd",
+          "library": "vita3k_libretro.dll",
+          "tag": "vita3k-9e0f0fd-win-b18",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/vita3k-9e0f0fd-win-b18/vita3k_libretro.dll.zip",
+            "sha256": "63dcea9f002ac07ac4711c095ea46a1423a965b3b800bf6df129e5a15cd821ba",
+            "size": 10582357
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/vita3k-9e0f0fd-win-b18/vita3k-9e0f0fd-src.tar.xz",
+            "sha256": "7139aafc17072a7cf54459540bcc763daa8f42b95cb4a51d9dedd1cf6856d051",
+            "size": 45549060
+          },
+          "upstream": {
+            "url": "https://github.com/WizzardSK/vita3k-libretro",
+            "commit": "9e0f0fd54dc8a7bd92f298300cd2893f7a1fe371"
+          }
+        }
       }
     }
   },
-  "updated": "2026-12-15T18:22:21Z"
+  "updated": "2026-12-15T19:00:21Z"
 }
