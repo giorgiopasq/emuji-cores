@@ -1,0 +1,4 @@
+# Recipes and patches must reach Windows runners byte for byte (no CRLF).
+*.sh text eol=lf
+*.patch -text
+*.py text eol=lf

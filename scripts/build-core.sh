@@ -30,6 +30,8 @@ if [ "$platform" = windows ]; then
   library="${library%.so}.dll"
   export EXT=dll
   export LDFLAGS="${LDFLAGS:-} -static"
+  # MSYS2's CMake 4 refuses projects that still ask for CMake 2.x policies.
+  export CMAKE_POLICY_VERSION_MINIMUM=3.5
 else
   export EXT=so
 fi

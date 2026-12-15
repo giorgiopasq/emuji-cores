@@ -140,6 +140,8 @@ jobs:
           PLATFORM: windows
         run: ./scripts/build-core.sh "${{ matrix.core }}" "$(cygpath -u "$RUNNER_TEMP")/work"
       - name: Publish release
+        # Git's bash, where gh is (MSYS2's shell doesn't see it).
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           PLATFORM: windows
