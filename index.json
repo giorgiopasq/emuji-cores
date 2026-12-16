@@ -3,26 +3,47 @@
   "cores": {
     "azahar": {
       "name": "Azahar",
-      "version": "2127.1.1",
+      "version": "2127.1.1-emuji1",
       "systems": [
         "3ds"
       ],
       "license": "GPL-2.0-or-later",
       "library": "azahar_libretro.so",
-      "tag": "azahar-2127.1.1-b19",
+      "tag": "azahar-2127.1.1-emuji1-b20",
       "core": {
-        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/azahar-2127.1.1-b19/azahar_libretro.so.zip",
-        "sha256": "38e12f7f37e0b79189e550cb14c2c0f8ead58fa53064e2abf00ae7478949200e",
-        "size": 15300585
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/azahar-2127.1.1-emuji1-b20/azahar_libretro.so.zip",
+        "sha256": "81da0376b867a756020c4462221bfa1f542e898b92f44309edd7813045d9310c",
+        "size": 15300544
       },
       "source": {
-        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/azahar-2127.1.1-b19/azahar-2127.1.1-src.tar.xz",
-        "sha256": "360a035c3dcd48e87c926dadab4801efdb77d127eac560cad6906f7c1417ebca",
-        "size": 46109660
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/azahar-2127.1.1-emuji1-b20/azahar-2127.1.1-emuji1-src.tar.xz",
+        "sha256": "e121be3313ee87255a28a7d644146fb49037b4c4ae167e14a2caa0187ebdcf62",
+        "size": 45941864
       },
       "upstream": {
         "url": "https://github.com/azahar-emu/azahar",
         "commit": "5f885223e336d9059835cc37255a3999f7dcb042"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "2127.1.1-emuji1",
+          "library": "azahar_libretro.dll",
+          "tag": "azahar-2127.1.1-emuji1-win-b20",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/azahar-2127.1.1-emuji1-win-b20/azahar_libretro.dll.zip",
+            "sha256": "4cd08c1f44ef099338dbb4731d9d003973a8129c39756a5afd1a4eb45373699a",
+            "size": 13898820
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/azahar-2127.1.1-emuji1-win-b20/azahar-2127.1.1-emuji1-src.tar.xz",
+            "sha256": "5c8bac5d724d0bf3ec5f1807b81ff9b9e8f34513d49a401d759525bed1c884ae",
+            "size": 45437780
+          },
+          "upstream": {
+            "url": "https://github.com/azahar-emu/azahar",
+            "commit": "5f885223e336d9059835cc37255a3999f7dcb042"
+          }
+        }
       }
     },
     "dolphin": {
@@ -548,5 +569,5 @@
       }
     }
   },
-  "updated": "2026-12-16T18:50:15Z"
+  "updated": "2026-12-16T19:30:21Z"
 }
