@@ -6,7 +6,7 @@
 # ENABLE_BUILTIN_KEYBLOB=OFF, and the key blob and the console's client
 # certificate are removed from the source (see "remove" in cores.json and
 # patches/). Games must be decrypted dumps; a user's own keys.txt, in
-# <system dir>/azahar-emu/sysdata, is read if present.
+# <system dir>/Azahar/sysdata, is read if present.
 set -euo pipefail
 opts=(-DENABLE_LIBRETRO=ON -DENABLE_LTO=OFF -DENABLE_BUILTIN_KEYBLOB=OFF -DENABLE_TESTS=OFF
       -DCMAKE_BUILD_TYPE=Release)
