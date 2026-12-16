@@ -1,6 +1,30 @@
 {
   "schema": 1,
   "cores": {
+    "azahar": {
+      "name": "Azahar",
+      "version": "2127.1.1",
+      "systems": [
+        "3ds"
+      ],
+      "license": "GPL-2.0-or-later",
+      "library": "azahar_libretro.so",
+      "tag": "azahar-2127.1.1-b19",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/azahar-2127.1.1-b19/azahar_libretro.so.zip",
+        "sha256": "38e12f7f37e0b79189e550cb14c2c0f8ead58fa53064e2abf00ae7478949200e",
+        "size": 15300585
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/azahar-2127.1.1-b19/azahar-2127.1.1-src.tar.xz",
+        "sha256": "360a035c3dcd48e87c926dadab4801efdb77d127eac560cad6906f7c1417ebca",
+        "size": 46109660
+      },
+      "upstream": {
+        "url": "https://github.com/azahar-emu/azahar",
+        "commit": "5f885223e336d9059835cc37255a3999f7dcb042"
+      }
+    },
     "dolphin": {
       "name": "Dolphin",
       "version": "255dd77",
@@ -524,5 +548,5 @@
       }
     }
   },
-  "updated": "2026-12-15T19:00:21Z"
+  "updated": "2026-12-16T18:50:15Z"
 }
