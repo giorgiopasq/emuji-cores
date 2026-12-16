@@ -83,6 +83,20 @@ if compgen -G "$root/cores/$id/patches/*.patch" >/dev/null; then
   echo "::endgroup::"
 fi
 
+# Files of the source we neither build nor publish ("remove" in cores.json):
+# data that is not the emulator's to give away (a console's keys), dropped
+# before the archive and the build, so neither carries it.
+remove="$(field remove)"
+if [ -n "$remove" ]; then
+  echo "::group::remove"
+  for f in $(python3 -c 'import sys,ast; print(" ".join(ast.literal_eval(sys.argv[1])))' "$remove"); do
+    [ -e "$src/$f" ] || { echo "remove: $f is not in the source (update cores.json)" >&2; exit 1; }
+    echo "removing $f"
+    rm -rf "${src:?}/$f"
+  done
+  echo "::endgroup::"
+fi
+
 echo "::group::source archive"
 tarball="$id-$version-src.tar.xz"
 tar --exclude-vcs -C "$dir" -cf - src | xz -T0 -6 > "$out/$tarball"
