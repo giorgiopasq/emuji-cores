@@ -1,0 +1,15 @@
+diff --git a/bsnes/sfc/system/system.cpp b/bsnes/sfc/system/system.cpp
+index f07a244..ffe5863 100644
+--- a/bsnes/sfc/system/system.cpp
++++ b/bsnes/sfc/system/system.cpp
+@@ -30,6 +30,10 @@ auto System::runToSave() -> void {
+   //fast serialization corrupts the Super Game Boy implementation
+   if(cartridge.has.ICD) method = "Strict";
+ 
++  //"Fast" lets the SA-1 resume the CPU after it was synchronized: the CPU stops
++  //in the middle of an instruction, whose remainder is lost when the state is loaded
++  if(cartridge.has.SA1 || cartridge.has.SuperFX) method = "Strict";
++
+   //fallback in case of unrecognized method specified
+   if(method != "Fast" && method != "Strict") method = "Fast";
+ 

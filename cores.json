@@ -28,17 +28,16 @@
       "library": "mesen_libretro.so",
       "windows": true
     },
-    "snes9x": {
-      "name": "Snes9x",
+    "bsnes_emuji": {
+      "name": "bsnes",
       "systems": [
         "snes"
       ],
-      "license": "Snes9x (non-commercial)",
-      "license_note": "Free for non-commercial use only. Replace with bsnes (GPL-3.0) before any commercial use of Emuji or this repository.",
-      "source": "https://github.com/snes9xgit/snes9x",
-      "version": "1.63",
-      "commit": "921f9f7b83660eb44ad263022a57a4a029057c37",
-      "library": "snes9x_libretro.so",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/libretro/bsnes-libretro",
+      "version": "115-f9344df-emuji1",
+      "commit": "f9344df74b3a6de49996cd4841038443ef595502",
+      "library": "bsnes_emuji_libretro.so",
       "windows": true,
       "submodules": "none"
     },

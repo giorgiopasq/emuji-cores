@@ -1,0 +1,96 @@
+diff --git a/bsnes/sfc/cartridge/cartridge.hpp b/bsnes/sfc/cartridge/cartridge.hpp
+index b975c19..1313417 100644
+--- a/bsnes/sfc/cartridge/cartridge.hpp
++++ b/bsnes/sfc/cartridge/cartridge.hpp
+@@ -10,6 +10,7 @@ struct Cartridge {
+ 
+   auto load() -> bool;
+   auto save() -> void;
++  auto battery() const -> Memory* { return information.battery; }
+   auto unload() -> void;
+ 
+   auto serialize(serializer&) -> void;
+@@ -21,6 +22,7 @@ struct Cartridge {
+     uint pathID = 0;
+     string region;
+     string sha256;
++    Memory* battery = nullptr;  //the cartridge's battery-backed RAM, wherever it is
+   } information;
+ 
+   struct Has {
+diff --git a/bsnes/sfc/cartridge/load.cpp b/bsnes/sfc/cartridge/load.cpp
+index 21b50de..547f80c 100644
+--- a/bsnes/sfc/cartridge/load.cpp
++++ b/bsnes/sfc/cartridge/load.cpp
+@@ -121,6 +121,7 @@ auto Cartridge::loadMemory(Memory& ram, Markup::Node node, bool required) -> voi
+     ram.allocate(memory->size);
+     if(memory->type == "RAM" && !memory->nonVolatile) return;
+     if(memory->type == "RTC" && !memory->nonVolatile) return;
++    if(memory->name() == "save.ram") information.battery = &ram;
+     if(auto fp = platform->open(pathID(), memory->name(), File::Read, required)) {
+       fp->read(ram.data(), min(fp->size(), ram.size()));
+     }
+diff --git a/bsnes/target-libretro/libretro.cpp b/bsnes/target-libretro/libretro.cpp
+index 614c314..ba66d68 100644
+--- a/bsnes/target-libretro/libretro.cpp
++++ b/bsnes/target-libretro/libretro.cpp
+@@ -2,7 +2,7 @@
+ #include "libretro.h"
+ #include "libretro_core_options.h"
+ #include <emulator/emulator.hpp>
+-#include <sfc/interface/interface.hpp>
++#include <sfc/sfc.hpp>
+ #include "program.h"
+ 
+ retro_environment_t environ_cb;
+@@ -1039,14 +1039,21 @@ unsigned retro_get_region()
+ 	return program->superFamicom.region == "NTSC" ? RETRO_REGION_NTSC : RETRO_REGION_PAL;
+ }
+ 
+-// Currently, there is no safe/sensible way to use the memory interface without severe hackery.
+-// Rely on higan to load and save SRAM until there is really compelling reason not to.
++// The battery-backed RAM of the cartridge, whichever chip it belongs to (plain,
++// SA-1, SuperFX, SPC7110, OBC1...). The frontend loads and saves it: under the
++// name it uses for the game, regularly, and without cutting a file short.
+ void *retro_get_memory_data(unsigned id)
+ {
+-	return nullptr;
++	if (id != RETRO_MEMORY_SAVE_RAM || !emulator->loaded())
++		return nullptr;
++	auto battery = SuperFamicom::cartridge.battery();
++	return battery ? battery->data() : nullptr;
+ }
+ 
+ size_t retro_get_memory_size(unsigned id)
+ {
+-	return 0;
++	if (id != RETRO_MEMORY_SAVE_RAM || !emulator->loaded())
++		return 0;
++	auto battery = SuperFamicom::cartridge.battery();
++	return battery ? battery->size() : 0;
+ }
+diff --git a/bsnes/target-libretro/program.cpp b/bsnes/target-libretro/program.cpp
+index 614e8fd..022a2a4 100644
+--- a/bsnes/target-libretro/program.cpp
++++ b/bsnes/target-libretro/program.cpp
+@@ -501,18 +501,8 @@ auto Program::openRomSuperFamicom(string name, vfs::file::mode mode) -> shared_p
+ 		return vfs::fs::file::open({Location::notsuffix(superFamicom.location), name}, mode);
+ 	}
+ 	else if (name == "save.ram") {
+-		string save_path;
+-
+-		auto suffix = Location::suffix(base_name);
+-		auto base = Location::base(base_name.transform("\\", "/"));
+-
+-		const char *save = nullptr;
+-		if (environ_cb && environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &save) && save)
+-			save_path = { string(save).transform("\\", "/"), "/", base.trimRight(suffix, 1L), ".srm" };
+-		else
+-			save_path = { base_name.trimRight(suffix, 1L), ".srm" };
+-
+-		return vfs::libretro::file::open(save_path, mode);
++		// Read and written by the frontend, through retro_get_memory_data().
++		return {};
+ 	}
+ 	else if (name == "time.rtc") {
+ 		string time_path;

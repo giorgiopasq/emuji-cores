@@ -10,7 +10,7 @@ version is raised, and checked by its SHA-256 when Emuji downloads it.
 |---|---|---|---|
 | mGBA 0.10.5 | Game Boy, Game Boy Color, Game Boy Advance | [mgba-emu/mgba](https://github.com/mgba-emu/mgba) | MPL-2.0 |
 | Mesen 0.9.9 | NES | [libretro/Mesen](https://github.com/libretro/Mesen) | GPL-3.0+ |
-| Snes9x 1.63 | SNES | [snes9xgit/snes9x](https://github.com/snes9xgit/snes9x) | Snes9x licence (non-commercial) |
+| bsnes 115 (two patches of ours) | SNES | [libretro/bsnes-libretro](https://github.com/libretro/bsnes-libretro) | GPL-3.0+ |
 | melonDS DS 1.4.0 | Nintendo DS | [JesseTG/melonds-ds](https://github.com/JesseTG/melonds-ds) | GPL-3.0+ |
 | SwanStation | PlayStation | [libretro/swanstation](https://github.com/libretro/swanstation) | GPL-3.0+ |
 | PPSSPP 2.0 | PlayStation Portable | [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) | GPL-2.0+ |
@@ -59,5 +59,10 @@ Builds run on Ubuntu 24.04 (the base of TUXEDO OS and KDE neon), x86_64.
 ## Licence
 
 The build scripts are GPL-3.0-or-later. Each emulator keeps its own licence
-(table above). Snes9x is free for non-commercial use only: it must be
-replaced (bsnes, GPL-3.0) before any commercial use.
+(table above), and all of them are free software. SNES was Snes9x until
+December 2026: its licence forbids commercial use, so bsnes took its place.
+
+bsnes is built as `bsnes_emuji`, with two changes (`cores/bsnes_emuji/patches`):
+battery saves go through the frontend (saves made with Snes9x keep working),
+and save states of SA-1 and SuperFX games always stop between two
+instructions (upstream's faster way could lose one, and break the state).
