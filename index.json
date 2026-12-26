@@ -46,6 +46,30 @@
         }
       }
     },
+    "bsnes_emuji": {
+      "name": "bsnes",
+      "version": "115-f9344df-emuji1",
+      "systems": [
+        "snes"
+      ],
+      "license": "GPL-3.0-or-later",
+      "library": "bsnes_emuji_libretro.so",
+      "tag": "bsnes_emuji-115-f9344df-emuji1-b21",
+      "core": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/bsnes_emuji-115-f9344df-emuji1-b21/bsnes_emuji_libretro.so.zip",
+        "sha256": "2fc361ac075db19893d8b96e959c957169a6050be8f98bf984b7fc3741c8d035",
+        "size": 1031837
+      },
+      "source": {
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/bsnes_emuji-115-f9344df-emuji1-b21/bsnes_emuji-115-f9344df-emuji1-src.tar.xz",
+        "sha256": "90d40a3d63ca6321e24ba01e12b92ce60046e326f4d74331ffdfaa7a5feb0325",
+        "size": 9278180
+      },
+      "upstream": {
+        "url": "https://github.com/libretro/bsnes-libretro",
+        "commit": "f9344df74b3a6de49996cd4841038443ef595502"
+      }
+    },
     "dolphin": {
       "name": "Dolphin",
       "version": "255dd77",
@@ -569,5 +593,5 @@
       }
     }
   },
-  "updated": "2026-12-16T19:30:21Z"
+  "updated": "2026-12-26T13:56:20Z"
 }
