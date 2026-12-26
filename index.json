@@ -478,51 +478,6 @@
         }
       }
     },
-    "snes9x": {
-      "name": "Snes9x",
-      "version": "1.63",
-      "systems": [
-        "snes"
-      ],
-      "license": "Snes9x (non-commercial)",
-      "library": "snes9x_libretro.so",
-      "tag": "snes9x-1.63-b4",
-      "core": {
-        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/snes9x-1.63-b4/snes9x_libretro.so.zip",
-        "sha256": "678718d5fe9c1748587ffbb17578f1e8b26953d37f943d71957d9cc50d3017ef",
-        "size": 810937
-      },
-      "source": {
-        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/snes9x-1.63-b4/snes9x-1.63-src.tar.xz",
-        "sha256": "a1927094b2383ac0198e6d6b4846c2acb6ff7e17f1f0ace0dd305be8eba93b80",
-        "size": 3805976
-      },
-      "upstream": {
-        "url": "https://github.com/snes9xgit/snes9x",
-        "commit": "921f9f7b83660eb44ad263022a57a4a029057c37"
-      },
-      "platforms": {
-        "windows-x64": {
-          "version": "1.63",
-          "library": "snes9x_libretro.dll",
-          "tag": "snes9x-1.63-win-b12",
-          "core": {
-            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/snes9x-1.63-win-b12/snes9x_libretro.dll.zip",
-            "sha256": "987c544b625f1b4075d74888129c9c6fcaf9e520007380820ad025042ab7b03b",
-            "size": 1043896
-          },
-          "source": {
-            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/snes9x-1.63-win-b12/snes9x-1.63-src.tar.xz",
-            "sha256": "1ce82b34ce1ca5f0bb1ebfc05e13cf56624af997ccc2ae3eb8811ec0c11a3aff",
-            "size": 3796524
-          },
-          "upstream": {
-            "url": "https://github.com/snes9xgit/snes9x",
-            "commit": "921f9f7b83660eb44ad263022a57a4a029057c37"
-          }
-        }
-      }
-    },
     "swanstation": {
       "name": "SwanStation",
       "version": "c79458a",
