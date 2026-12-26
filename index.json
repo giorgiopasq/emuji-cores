@@ -68,6 +68,27 @@
       "upstream": {
         "url": "https://github.com/libretro/bsnes-libretro",
         "commit": "f9344df74b3a6de49996cd4841038443ef595502"
+      },
+      "platforms": {
+        "windows-x64": {
+          "version": "115-f9344df-emuji1",
+          "library": "bsnes_emuji_libretro.dll",
+          "tag": "bsnes_emuji-115-f9344df-emuji1-win-b22",
+          "core": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/bsnes_emuji-115-f9344df-emuji1-win-b22/bsnes_emuji_libretro.dll.zip",
+            "sha256": "d3263692486e8806da56e7c58ec73e6853d0147094bbd143dbc0afc39e30a246",
+            "size": 1027922
+          },
+          "source": {
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/bsnes_emuji-115-f9344df-emuji1-win-b22/bsnes_emuji-115-f9344df-emuji1-src.tar.xz",
+            "sha256": "90e5c03d0ede6a92591315da03974b3236310eb441d25539c0fb488b6c61bda3",
+            "size": 9257848
+          },
+          "upstream": {
+            "url": "https://github.com/libretro/bsnes-libretro",
+            "commit": "f9344df74b3a6de49996cd4841038443ef595502"
+          }
+        }
       }
     },
     "dolphin": {
@@ -593,5 +614,5 @@
       }
     }
   },
-  "updated": "2026-12-26T13:56:20Z"
+  "updated": "2026-12-26T14:04:01Z"
 }
