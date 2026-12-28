@@ -480,22 +480,22 @@
     },
     "swanstation": {
       "name": "SwanStation",
-      "version": "c79458a",
+      "version": "c79458a-emuji1",
       "systems": [
         "psx"
       ],
       "license": "GPL-3.0-or-later",
       "library": "swanstation_libretro.so",
-      "tag": "swanstation-c79458a-b4",
+      "tag": "swanstation-c79458a-emuji1-b24",
       "core": {
-        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-b4/swanstation_libretro.so.zip",
-        "sha256": "307ab36dc948b0611d83fba52f3d8beda5fce12bb7a84e72e156a9764c75ac67",
-        "size": 1577359
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-emuji1-b24/swanstation_libretro.so.zip",
+        "sha256": "23ca2ba3fc63e26ef174b0af1c9b302e2188b5fa987668ac542ab6a02b046139",
+        "size": 1578459
       },
       "source": {
-        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-b4/swanstation-c79458a-src.tar.xz",
-        "sha256": "8411890b2ad965153b695631dd2a6294b04622ce484e8c0999f195ea7ea2ff9d",
-        "size": 2827572
+        "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-emuji1-b24/swanstation-c79458a-emuji1-src.tar.xz",
+        "sha256": "93d6a19df04da9ea557481edce93bcfac3f20410e6abc2fe8fde7604363f9bec",
+        "size": 2827088
       },
       "upstream": {
         "url": "https://github.com/libretro/swanstation",
@@ -503,18 +503,18 @@
       },
       "platforms": {
         "windows-x64": {
-          "version": "c79458a",
+          "version": "c79458a-emuji1",
           "library": "swanstation_libretro.dll",
-          "tag": "swanstation-c79458a-win-b12",
+          "tag": "swanstation-c79458a-emuji1-win-b24",
           "core": {
-            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-win-b12/swanstation_libretro.dll.zip",
-            "sha256": "8fbb3275ff43b5ecef0fb166aee1ee9e40e4eb1fa09f46c293a8e25bfcdc022c",
-            "size": 2977745
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-emuji1-win-b24/swanstation_libretro.dll.zip",
+            "sha256": "9c0be5da620edab8c557c8db7b064e9fb99f722b343ff6185f2d33a85004ec7e",
+            "size": 2978634
           },
           "source": {
-            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-win-b12/swanstation-c79458a-src.tar.xz",
-            "sha256": "3723e5a5ba0aec1eb2f793a2d131fc7c59899f7b952e41a4f87985b344aed22d",
-            "size": 2550316
+            "url": "https://github.com/giorgiopasq/emuji-cores/releases/download/swanstation-c79458a-emuji1-win-b24/swanstation-c79458a-emuji1-src.tar.xz",
+            "sha256": "8c977dccccef050b9a603cfe6d7225e1be9aed93d437686d941ffe629c58acff",
+            "size": 2552080
           },
           "upstream": {
             "url": "https://github.com/libretro/swanstation",
@@ -569,5 +569,5 @@
       }
     }
   },
-  "updated": "2026-12-26T14:04:01Z"
+  "updated": "2026-12-28T23:24:27Z"
 }
