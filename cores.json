@@ -60,7 +60,7 @@
       ],
       "license": "GPL-3.0-or-later",
       "source": "https://github.com/libretro/swanstation",
-      "version": "c79458a",
+      "version": "c79458a-emuji1",
       "commit": "c79458aa0b1ec2b19705e4d1f2a9971db9b2590e",
       "library": "swanstation_libretro.so",
       "windows": true

@@ -1,0 +1,308 @@
+A texture filter that follows the edges ("Edge"): the drawings a game stretches
+or turns come out as clean as the 3D around them, the outlines of the characters
+too. Small letters keep their shape and stay sharp. What is drawn one to one is
+left to the filter Emuji has on the finished frame. OpenGL; the other renderers
+use xBR (No Edge Blending) for it.
+
+diff --git a/LICENSE-FidelityFX.txt b/LICENSE-FidelityFX.txt
+new file mode 100644
+index 0000000..f0dfb1b
+--- /dev/null
++++ b/LICENSE-FidelityFX.txt
+@@ -0,0 +1,21 @@
++FidelityFX Super Resolution 1.0 (its EASU kernel, rewritten in
++src/core/gpu_hw_shadergen.cpp, WriteBatchTextureFilter). https://github.com/GPUOpen-Effects/FidelityFX-FSR
++
++Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++The above copyright notice and this permission notice shall be included in
++all copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++THE SOFTWARE.
+diff --git a/src/core/gpu_hw_d3d11.cpp b/src/core/gpu_hw_d3d11.cpp
+index 884ae05..b6a61c3 100644
+--- a/src/core/gpu_hw_d3d11.cpp
++++ b/src/core/gpu_hw_d3d11.cpp
+@@ -1519,7 +1519,7 @@ ID3D11PixelShader* GPU_HW_D3D11::GetBatchPixelShader(GPUTextureFilter filter, ui
+     // that used to live here is deleted - all batch FS variants
+     // now consume pre-baked DXBC via D3DCommon::EmbeddedShaders
+     // pickers.
+-    const bool binalpha = (filter == GPUTextureFilter::xBRBinAlpha);
++    const bool binalpha = (filter == GPUTextureFilter::xBRBinAlpha || filter == GPUTextureFilter::Edge);
+     const auto bc = D3DCommon::EmbeddedShaders::PickBatchTexturedXBRFS(
+       lookup_mode, binalpha, use_dual_source, m_multisamples,
+       m_per_sample_shading, m_disable_color_perspective);
+diff --git a/src/core/gpu_hw_d3d11.h b/src/core/gpu_hw_d3d11.h
+index b93b3f1..16936ec 100644
+--- a/src/core/gpu_hw_d3d11.h
++++ b/src/core/gpu_hw_d3d11.h
+@@ -265,7 +265,7 @@ private:
+   // compare-exchange, so the draw path reads it with one acquire load
+   // and never waits on the background precompile worker. The
+   // Reserved_*Direct16Bit texture modes share their canonical slot.
+-  std::array<std::array<std::array<std::array<std::array<AtomicSlot<ID3D11PixelShader*>, 2>, 2>, 9>, 4>, 7>
++  std::array<std::array<std::array<std::array<std::array<AtomicSlot<ID3D11PixelShader*>, 2>, 2>, 9>, 4>, 8>
+     m_batch_pixel_shader_fastpath; // [filter][render_mode][texture_mode][dithering][interlacing]
+ 
+   sthread_t* m_shader_compile_thread = nullptr;
+diff --git a/src/core/gpu_hw_d3d12.cpp b/src/core/gpu_hw_d3d12.cpp
+index 39f1cb9..b8976f3 100644
+--- a/src/core/gpu_hw_d3d12.cpp
++++ b/src/core/gpu_hw_d3d12.cpp
+@@ -1607,7 +1607,7 @@ GPU_HW_D3D12::ComPtr<ID3D12PipelineState> GPU_HW_D3D12::GetBatchPipeline(GPUText
+       // xBR became pre-baked; the GetBatchFragmentShader helper that
+       // backed it has been deleted from this TU entirely (the batch
+       // FS path is 100% pre-baked).
+-      const bool binalpha = (filter == GPUTextureFilter::xBRBinAlpha);
++      const bool binalpha = (filter == GPUTextureFilter::xBRBinAlpha || filter == GPUTextureFilter::Edge);
+       const auto bc = D3DCommon::EmbeddedShaders::PickBatchTexturedXBRFS(
+         lookup_mode, binalpha, use_dual_source, m_multisamples,
+         m_per_sample_shading, m_disable_color_perspective);
+diff --git a/src/core/gpu_hw_d3d12.h b/src/core/gpu_hw_d3d12.h
+index b38fc6f..71c25b4 100644
+--- a/src/core/gpu_hw_d3d12.h
++++ b/src/core/gpu_hw_d3d12.h
+@@ -288,7 +288,7 @@ private:
+   // shape, same reasoning. m_batch.interlacing still flips per-batch
+   // but the FS reads u_interlacing from the batch UBO with a
+   // short-circuit branch; the PSO lookup is interlacing-agnostic.
+-  DimensionalArray<AtomicSlot<ID3D12PipelineState*>, 5, 9, 4, 2, 7> m_batch_pipelines_fastpath;
++  DimensionalArray<AtomicSlot<ID3D12PipelineState*>, 5, 9, 4, 2, 8> m_batch_pipelines_fastpath;
+ 
+   // m_shader_cache is retained for the PSO pipeline-library cache
+   // (the gpbuilder.Create(device, m_shader_cache) calls). There is no
+diff --git a/src/core/gpu_hw_opengl.h b/src/core/gpu_hw_opengl.h
+index 69e1f36..450d7cf 100644
+--- a/src/core/gpu_hw_opengl.h
++++ b/src/core/gpu_hw_opengl.h
+@@ -219,7 +219,7 @@ private:
+   std::unique_ptr<GL::StreamBuffer> m_texture_stream_buffer;
+   GLuint m_texture_buffer_r16ui_texture = 0;
+ 
+-  std::array<std::array<std::array<std::array<std::array<GL::Program, 2>, 2>, 9>, 4>, 7>
++  std::array<std::array<std::array<std::array<std::array<GL::Program, 2>, 2>, 9>, 4>, 8>
+     m_render_programs;                                          // [filter][render_mode][texture_mode][dithering][interlacing]
+   std::array<std::array<GL::Program, 3>, 2> m_display_programs; // [depth_24][interlaced]
+   std::array<std::array<GL::Program, 2>, 2> m_vram_fill_programs;
+diff --git a/src/core/gpu_hw_shadergen.cpp b/src/core/gpu_hw_shadergen.cpp
+index 1e1bf31..9643df2 100644
+--- a/src/core/gpu_hw_shadergen.cpp
++++ b/src/core/gpu_hw_shadergen.cpp
+@@ -451,6 +451,125 @@ void FilteredSampleFromVRAM(uint4 texpage, float2 coords, float4 uv_limits,
+   ialpha = (ialpha >= 0.5) ? 1.0 : 0.0;
+ #endif
+ }
++)";
++  }
++  else if (texture_filter == GPUTextureFilter::Edge)
++  {
++    // From Emuji (https://emuji.org), GPL-3.0-or-later. The same drawing as the
++    // filter Emuji applies to the finished frame (its shaders/drawn.frag), here
++    // on the texels, at any angle and size. The kernel is EASU, from FidelityFX
++    // Super Resolution 1.0: Copyright (c) 2021 Advanced Micro Devices, Inc.,
++    // MIT licence, whole in LICENSE-FidelityFX.txt.
++    ss << (m_glsl ? "#define DDX dFdx\n#define DDY dFdy\n" : "#define DDX ddx\n#define DDY ddy\n");
++    ss << R"(
++float EdgeLuma(float4 c, float a) { return dot(c.rgb, float3(0.299, 0.587, 0.114)) + a; }
++
++void EdgeLook(inout float2 dir, inout float len, float w, float up, float left, float here, float right, float down)
++{
++  float2 d = float2(right - left, down - up);
++  float2 most = float2(max(abs(right - here), abs(here - left)), max(abs(down - here), abs(here - up)));
++  float2 l = saturate(abs(d) / max(most, float2(0.00001, 0.00001)));
++  dir += d * w;
++  len += dot(l * l, float2(w, w));
++}
++
++void EdgeTap(inout float4 sum, inout float alpha, inout float weights, float2 off, float2 dir, float2 len,
++             float lob, float clp, float4 c, float a)
++{
++  float2 v = float2(dot(off, dir), dot(off, float2(-dir.y, dir.x))) * len;
++  float d = min(dot(v, v), clp);
++  float b = 0.4 * d - 1.0;
++  float e = lob * d - 1.0;
++  float w = (1.5625 * b * b - 0.5625) * e * e;
++  sum += c * w;
++  alpha += a * w;
++  weights += w;
++}
++
++#define EDGE_TEXEL(x, y) SampleFromVRAM(texpage, clamp(base + float2(x, y), uv_limits.xy, uv_limits.zw))
++#define EDGE_ALPHA(c) float(VECTOR_NEQ(c, TRANSPARENT_PIXEL_COLOR))
++
++void FilteredSampleFromVRAM(uint4 texpage, float2 coords, float4 uv_limits,
++                            out float4 texcol, out float ialpha)
++{
++  float2 dx = DDX(coords), dy = DDY(coords);
++  float4 same = SampleFromVRAM(texpage, clamp(coords, uv_limits.xy, uv_limits.zw));
++  texcol = same;
++  ialpha = EDGE_ALPHA(same);
++
++#if PALETTE
++  // The four texels around, and how far between them.
++  float2 base = floor(coords - float2(0.5, 0.5)) + float2(0.5, 0.5);
++  float2 t = coords - base;
++  float4 f = EDGE_TEXEL(0, 0), g = EDGE_TEXEL(1, 0), j = EDGE_TEXEL(0, 1), l = EDGE_TEXEL(1, 1);
++  if (VECTOR_EQ(f, g) && VECTOR_EQ(f, j) && VECTOR_EQ(f, l))
++    return;
++  // Smaller than drawn: nothing to rebuild.
++  if (max(dot(dx, dx), dot(dy, dy)) > 1.0)
++    return;
++  float fa = EDGE_ALPHA(f), ga = EDGE_ALPHA(g), ja = EDGE_ALPHA(j), la = EDGE_ALPHA(l);
++  float4 b = EDGE_TEXEL(0, -1), c = EDGE_TEXEL(1, -1), e = EDGE_TEXEL(-1, 0), h = EDGE_TEXEL(2, 0);
++  float4 i = EDGE_TEXEL(-1, 1), n = EDGE_TEXEL(2, 1), q = EDGE_TEXEL(0, 2), r = EDGE_TEXEL(1, 2);
++  float ba = EDGE_ALPHA(b), ca = EDGE_ALPHA(c), ea = EDGE_ALPHA(e), ha = EDGE_ALPHA(h);
++  float ia = EDGE_ALPHA(i), na = EDGE_ALPHA(n), qa = EDGE_ALPHA(q), ra = EDGE_ALPHA(r);
++
++  // Drawn one to one, whole: its texels are squares on the console's grid. The
++  // filter on the finished frame does it better, with no seams between tiles.
++  float step1 = 1.0 / float(RESOLUTION_SCALE);
++  if (abs(abs(dx.x) - step1) + abs(dx.y) + abs(dy.x) + abs(abs(dy.y) - step1) < 0.02 * step1 &&
++      fa + ga + ja + la + ba + ca + ea + ha + ia + na + qa + ra > 11.5)
++    return;
++
++  float bL = EdgeLuma(b, ba), cL = EdgeLuma(c, ca), eL = EdgeLuma(e, ea), fL = EdgeLuma(f, fa);
++  float gL = EdgeLuma(g, ga), hL = EdgeLuma(h, ha), iL = EdgeLuma(i, ia), jL = EdgeLuma(j, ja);
++  float lL = EdgeLuma(l, la), nL = EdgeLuma(n, na), qL = EdgeLuma(q, qa), rL = EdgeLuma(r, ra);
++  float2 dir = float2(0.0, 0.0);
++  float len = 0.0;
++  EdgeLook(dir, len, (1.0 - t.x) * (1.0 - t.y), bL, eL, fL, gL, jL);
++  EdgeLook(dir, len, t.x * (1.0 - t.y), cL, fL, gL, hL, lL);
++  EdgeLook(dir, len, (1.0 - t.x) * t.y, fL, iL, jL, lL, qL);
++  EdgeLook(dir, len, t.x * t.y, gL, jL, lL, nL, rL);
++  float size = dot(dir, dir);
++  dir = (size < 1.0 / 32768.0) ? float2(1.0, 0.0) : dir / sqrt(size);
++  len *= 0.5;
++  len *= len;
++  float stretch = 1.0 / max(abs(dir.x), abs(dir.y));
++  float2 len2 = float2(1.0 + (stretch - 1.0) * len, 1.0 - 0.5 * len);
++  float lob = 0.5 - 0.29 * len;
++  float clp = 1.0 / lob;
++
++  float4 sum = float4(0.0, 0.0, 0.0, 0.0);
++  float alpha = 0.0, w = 0.0;
++  EdgeTap(sum, alpha, w, float2(0, -1) - t, dir, len2, lob, clp, b, ba);
++  EdgeTap(sum, alpha, w, float2(1, -1) - t, dir, len2, lob, clp, c, ca);
++  EdgeTap(sum, alpha, w, float2(-1, 0) - t, dir, len2, lob, clp, e, ea);
++  EdgeTap(sum, alpha, w, float2(0, 0) - t, dir, len2, lob, clp, f, fa);
++  EdgeTap(sum, alpha, w, float2(1, 0) - t, dir, len2, lob, clp, g, ga);
++  EdgeTap(sum, alpha, w, float2(2, 0) - t, dir, len2, lob, clp, h, ha);
++  EdgeTap(sum, alpha, w, float2(-1, 1) - t, dir, len2, lob, clp, i, ia);
++  EdgeTap(sum, alpha, w, float2(0, 1) - t, dir, len2, lob, clp, j, ja);
++  EdgeTap(sum, alpha, w, float2(1, 1) - t, dir, len2, lob, clp, l, la);
++  EdgeTap(sum, alpha, w, float2(2, 1) - t, dir, len2, lob, clp, n, na);
++  EdgeTap(sum, alpha, w, float2(0, 2) - t, dir, len2, lob, clp, q, qa);
++  EdgeTap(sum, alpha, w, float2(1, 2) - t, dir, len2, lob, clp, r, ra);
++
++  // The outline: cut, not blended (games draw in any order).
++  ialpha = (alpha / w >= 0.5 && fa + ga + ja + la > 0.0) ? 1.0 : 0.0;
++  if (ialpha < 0.5)
++    return;
++  // The colours: never past the opaque ones of the four around.
++  float4 one = float4(1.0, 1.0, 1.0, 1.0);
++  float4 low = min(min(f + one * (1.0 - fa) * 2.0, g + one * (1.0 - ga) * 2.0),
++                   min(j + one * (1.0 - ja) * 2.0, l + one * (1.0 - la) * 2.0));
++  float4 high = max(max(f, g), max(j, l));
++  float4 col = clamp(sum / max(alpha, 0.0001), low, high);
++  // Letters and lines: a short passage.
++  float contrast = dot(high.rgb - low.rgb, float3(0.299, 0.587, 0.114));
++  float sharp = 1.0 + 2.2 * smoothstep(0.18, 0.55, contrast);
++  float4 span = max(high - low, one * 0.0001);
++  texcol = low + span * saturate(((col - low) / span - one * 0.5) * sharp + one * 0.5);
++#endif
++}
+ )";
+   }
+   else if (texture_filter == GPUTextureFilter::xBR || texture_filter == GPUTextureFilter::xBRBinAlpha)
+diff --git a/src/core/gpu_hw_vulkan.cpp b/src/core/gpu_hw_vulkan.cpp
+index 122b638..bdb0a47 100644
+--- a/src/core/gpu_hw_vulkan.cpp
++++ b/src/core/gpu_hw_vulkan.cpp
+@@ -2215,6 +2215,7 @@ VkShaderModule GPU_HW_Vulkan::GetBatchFragmentShader(GPUTextureFilter filter, ui
+         break;
+       case GPUTextureFilter::xBR:
+       case GPUTextureFilter::xBRBinAlpha:
++      case GPUTextureFilter::Edge:
+         blob_ptr = &Vulkan::EmbeddedShaders::GetBatchTexturedXBRFragmentShaderBlob(
+           m_multisamples > 1, m_per_sample_shading, m_disable_color_perspective,
+           dual_source);
+@@ -2382,7 +2383,7 @@ VkPipeline GPU_HW_Vulkan::GetBatchPipeline(GPUTextureFilter filter, bool true_co
+                               static_cast<uint8_t>(GPUTextureMode::RawTextureBit)) != 0;
+   const bool binalpha = (filter == GPUTextureFilter::BilinearBinAlpha ||
+                          filter == GPUTextureFilter::JINC2BinAlpha ||
+-                         filter == GPUTextureFilter::xBRBinAlpha);
++                         filter == GPUTextureFilter::xBRBinAlpha || filter == GPUTextureFilter::Edge);
+   Vulkan::SpecConstants fs_spec;
+   fs_spec.AddUInt(  0, static_cast<uint32_t>(m_resolution_scale));
+   fs_spec.AddBool(103, dithering);
+diff --git a/src/core/gpu_hw_vulkan.h b/src/core/gpu_hw_vulkan.h
+index 5e2b93f..7b18900 100644
+--- a/src/core/gpu_hw_vulkan.h
++++ b/src/core/gpu_hw_vulkan.h
+@@ -337,7 +337,7 @@ private:
+   // the precompile worker or by an earlier main-thread fault-in - is
+   // a single acquire load with no kernel calls and no serialisation
+   // against the worker.
+-  DimensionalArray<AtomicSlot<VkPipeline>, 2, 2, 5, 9, 4, 3, 2, 2, 7> m_batch_pipelines;
++  DimensionalArray<AtomicSlot<VkPipeline>, 2, 2, 5, 9, 4, 3, 2, 2, 8> m_batch_pipelines;
+ 
+   // Persistent vertex / fragment shader modules and shadergen for
+   // the lazy and background-thread compile paths. These used to be
+@@ -360,7 +360,7 @@ private:
+   VkPipelineCache m_worker_pipeline_cache = VK_NULL_HANDLE;
+ 
+   DimensionalArray<AtomicSlot<VkShaderModule>, 2> m_batch_vertex_shaders;              // [textured]
+-  DimensionalArray<AtomicSlot<VkShaderModule>, 2, 2, 9, 4, 7> m_batch_fragment_shaders;   // [filter][render][texture][dither][interlace]
++  DimensionalArray<AtomicSlot<VkShaderModule>, 2, 2, 9, 4, 8> m_batch_fragment_shaders;   // [filter][render][texture][dither][interlace]
+ 
+   // Shared vertex shaders used by all non-batch pipelines. Cached
+   // here so the lazy non-batch helpers don't run glslang +
+diff --git a/src/core/settings.cpp b/src/core/settings.cpp
+index f676325..97ec9b7 100644
+--- a/src/core/settings.cpp
++++ b/src/core/settings.cpp
+@@ -315,7 +315,7 @@ const char* Settings::GetRendererName(GPURenderer renderer)
+ }
+ 
+ static constexpr auto s_texture_filter_names =
+-  make_array("Nearest", "Bilinear", "BilinearBinAlpha", "JINC2", "JINC2BinAlpha", "xBR", "xBRBinAlpha");
++  make_array("Nearest", "Bilinear", "BilinearBinAlpha", "JINC2", "JINC2BinAlpha", "xBR", "xBRBinAlpha", "Edge");
+ 
+ std::optional<GPUTextureFilter> Settings::ParseTextureFilterName(const char* str)
+ {
+diff --git a/src/core/types.h b/src/core/types.h
+index c3eca73..2f42a98 100644
+--- a/src/core/types.h
++++ b/src/core/types.h
+@@ -73,6 +73,7 @@ enum class GPUTextureFilter : uint8_t
+   JINC2BinAlpha,
+   xBR,
+   xBRBinAlpha,
++  Edge, // Emuji's: OpenGL only (elsewhere it is xBRBinAlpha)
+   Count
+ };
+ 
+diff --git a/src/libretro/libretro_core_options.h b/src/libretro/libretro_core_options.h
+index b96b983..5dd820e 100644
+--- a/src/libretro/libretro_core_options.h
++++ b/src/libretro/libretro_core_options.h
+@@ -466,6 +466,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
+      {"JINC2BinAlpha", "JINC2 (No Edge Blending)"},
+      {"xBR", "xBR"},
+      {"xBRBinAlpha", "xBR (No Edge Blending)"},
++     {"Edge", "Along the Edges (Emuji, OpenGL)"},
+      {NULL, NULL},
+    },
+    "Nearest"},
