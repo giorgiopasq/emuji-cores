@@ -1,0 +1,68 @@
+A saved state gives back the controller's mode too, analog or digital: the game
+chose it, once, and doesn't ask again (Ape Escape refused the controller after
+resuming). No notice when it is the game that changes it.
+
+diff --git a/src/core/analog_controller.cpp b/src/core/analog_controller.cpp
+index 456983e..3f9bc8f 100644
+--- a/src/core/analog_controller.cpp
++++ b/src/core/analog_controller.cpp
+@@ -40,8 +40,7 @@ bool AnalogController::DoState(StateWrapper& sw, bool apply_input_state)
+   if (!Controller::DoState(sw, apply_input_state))
+     return false;
+ 
+-  const bool old_analog_mode = m_analog_mode;
+-
++  // The mode is the state's: the game chose it, once, and doesn't ask again.
+   sw.Do(&m_analog_mode);
+   sw.Do(&m_dualshock_enabled);
+   sw.DoEx(&m_legacy_rumble_unlocked, 44, false);
+@@ -53,8 +52,6 @@ bool AnalogController::DoState(StateWrapper& sw, bool apply_input_state)
+   sw.DoEx(&button_state, 44, static_cast<uint16_t>(0xFFFF));
+   if (apply_input_state)
+     m_button_state = button_state;
+-  else
+-    m_analog_mode = old_analog_mode;
+ 
+   sw.Do(&m_command);
+   sw.DoEx(&m_command_step, 57, 0);
+@@ -91,16 +88,6 @@ bool AnalogController::DoState(StateWrapper& sw, bool apply_input_state)
+ 
+     for (uint8_t i = 0; i < NUM_MOTORS; i++)
+       SetMotorState(i, motor_state[i]);
+-
+-    if (old_analog_mode != m_analog_mode)
+-    {
+-      g_host_interface->AddFormattedOSDMessage(
+-        5.0f,
+-        m_analog_mode ?
+-          g_host_interface->TranslateString("AnalogController", "Controller %u switched to analog mode.") :
+-          g_host_interface->TranslateString("AnalogController", "Controller %u switched to digital mode."),
+-        m_index + 1u);
+-    }
+   }
+   return true;
+ }
+@@ -222,11 +209,6 @@ void AnalogController::SetAnalogMode(bool enabled)
+   if (m_analog_mode == enabled)
+     return;
+ 
+-  g_host_interface->AddFormattedOSDMessage(
+-    5.0f,
+-    enabled ? g_host_interface->TranslateString("AnalogController", "Controller %u switched to analog mode.") :
+-              g_host_interface->TranslateString("AnalogController", "Controller %u switched to digital mode."),
+-    m_index + 1u);
+   m_analog_mode = enabled;
+ }
+ 
+@@ -244,6 +226,11 @@ void AnalogController::ProcessAnalogModeToggle()
+   else
+   {
+     SetAnalogMode(!m_analog_mode);
++    g_host_interface->AddFormattedOSDMessage(
++      5.0f,
++      m_analog_mode ? g_host_interface->TranslateString("AnalogController", "Controller %u switched to analog mode.") :
++                g_host_interface->TranslateString("AnalogController", "Controller %u switched to digital mode."),
++      m_index + 1u);
+     ResetRumbleConfig();
+ 
+     if (m_dualshock_enabled)
